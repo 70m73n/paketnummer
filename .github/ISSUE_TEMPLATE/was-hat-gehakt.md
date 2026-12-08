@@ -6,14 +6,14 @@ labels: rueckmeldung
 ---
 
 <!--
-Bitte keine Versandcodes, Screenshots von Codes, Adressen oder Namen hier einfügen.
+Bitte keine QR-Codes, Screenshots von Codes, Adressen oder Namen hier einfügen.
 Diese Seite ist öffentlich.
 -->
 
 **Wie viele Pakete hattest du dabei?**
 
 
-**Was hat gehakt?** (Teilen, Nummer, Abgabe am Schalter, Installation …)
+**Was hat gehakt?** (Teilen, Nummer, Abgabe im Paketshop, Installation …)
 
 
 **Würdest du Paketnummer wieder benutzen?** ja / nein / vielleicht

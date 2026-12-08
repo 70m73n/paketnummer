@@ -28,7 +28,7 @@ function useWakeLock() {
   }, []);
 }
 
-/** Am Schalter: Code groß und hell, darunter „Abgegeben“. */
+/** Im Paketshop: Code groß und hell, darunter „Abgegeben“. */
 export function ShowScreen({ store, id, onBack }: Props) {
   const parcel = store.tour?.parcels.find((p) => p.id === id);
   const url = useImageUrl(id);
@@ -67,7 +67,7 @@ export function ShowScreen({ store, id, onBack }: Props) {
 
       <main class="show__code">
         {url ? (
-          <img src={url} alt={`Versandcode für Nummer ${parcel.number}`} />
+          <img src={url} alt={`QR-Code für Nummer ${parcel.number}`} />
         ) : (
           <span class="show__loading">Code wird geladen …</span>
         )}

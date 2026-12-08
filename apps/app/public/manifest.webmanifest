@@ -2,7 +2,7 @@
   "id": "/",
   "name": "Paketnummer",
   "short_name": "Paketnummer",
-  "description": "Versandcode teilen, Nummer auf den Karton schreiben, am Schalter antippen. Alles bleibt auf deinem Handy.",
+  "description": "QR-Code teilen, Nummer auf den Karton schreiben, im Paketshop antippen. Alles bleibt auf deinem Handy.",
   "lang": "de",
   "start_url": "/",
   "scope": "/",

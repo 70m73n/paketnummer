@@ -1,22 +1,22 @@
 # Paketnummer
 
-**Versandcode teilen, Nummer auf den Karton schreiben, am Schalter antippen.**
+**QR-Code teilen, Nummer auf den Karton schreiben, im Paketshop antippen.**
 
-Wer mehrere Pakete auf einmal abgibt, sucht am Schalter oft den richtigen Code in der Galerie. Paketnummer gibt jedem geteilten Versandcode sofort eine kurze Nummer. Die schreibst du auf genau diesen Karton. Bei der Abgabe tippst du die Nummer an, zeigst den Code und hakst das Paket selbst ab.
+Wer mehrere Pakete auf einmal abgibt, sucht im Paketshop oft den richtigen QR-Code in der Galerie. Paketnummer gibt jedem geteilten Versand-QR-Code sofort eine kurze Nummer. Die schreibst du auf genau diesen Karton. Bei der Abgabe tippst du die Nummer an, zeigst den Code und hakst das Paket selbst ab.
 
 Kostenlos, Open Source (MIT), ohne Konto. Ein Projekt von [Kleiner Handgriff](#kleiner-handgriff).
 
 ## So geht’s
 
 1. **Einmal installieren.** App in Chrome auf Android öffnen, „Zum Startbildschirm hinzufügen“ bzw. „App installieren“ wählen.
-2. **Beim Packen teilen.** Im Versandcode (Vinted, DHL, Hermes, Kleinanzeigen oder Screenshot) auf „Teilen“ tippen und **Paketnummer** wählen. Die Nummer erscheint sofort. Schreib sie auf den Karton, den du gerade in der Hand hast.
-3. **Am Schalter antippen.** Nummer antippen, Code zeigen, nach der Übergabe „Abgegeben“ tippen.
+2. **Beim Packen teilen.** Beim QR-Code (Vinted, DHL, Hermes, Kleinanzeigen oder Screenshot) auf „Teilen“ tippen und **Paketnummer** wählen. Die Nummer erscheint sofort. Schreib sie auf den Karton, den du gerade in der Hand hast.
+3. **Im Paketshop antippen.** Nummer antippen, Code zeigen, nach der Übergabe „Abgegeben“ tippen.
 
 Ohne Teilen-Menü geht es über „Bild auswählen“ aus der Galerie.
 
 ## Was mit deinen Daten passiert
 
-Versandcodes enthalten Adressen. Deshalb bleibt alles auf deinem Handy:
+Auf Versand-QR-Codes stehen Adressen. Deshalb bleibt alles auf deinem Handy:
 
 - Bilder und Nummern liegen im Speicher deines Browsers (IndexedDB). Es gibt kein Konto und keinen Server, der sie empfängt.
 - Das Teilen landet beim Service Worker auf dem Gerät ([`apps/app/src/sw-template.js`](apps/app/src/sw-template.js)), nicht im Netz.
@@ -28,7 +28,7 @@ Der Haken „Abgegeben“ ist deine eigene Notiz, keine Bestätigung des Versand
 
 ## Rückmeldung
 
-Lief etwas nicht rund? Bitte ein [Issue „Was hat gehakt?“](../../issues/new?template=was-hat-gehakt.md) anlegen. **Keine Versandcodes, Screenshots von Codes oder Adressen** einfügen, Issues sind öffentlich.
+Lief etwas nicht rund? Bitte ein [Issue „Was hat gehakt?“](../../issues/new?template=was-hat-gehakt.md) anlegen. **Keine QR-Codes, Screenshots von Codes oder Adressen** einfügen, Issues sind öffentlich.
 
 ## Aufbau
 

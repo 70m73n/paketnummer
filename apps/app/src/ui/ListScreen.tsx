@@ -81,7 +81,7 @@ export function ListScreen({ store, busy, notice, onDismissNotice, onTake, onSho
             {open.length > 0 && (
               <section aria-labelledby="h-offen">
                 <h2 id="h-offen" class="section-title">
-                  Am Schalter antippen
+                  Im Paketshop antippen
                 </h2>
                 <ul class="grid" role="list">
                   {open.map((p) => (
@@ -107,7 +107,7 @@ export function ListScreen({ store, busy, notice, onDismissNotice, onTake, onSho
                 <h2 id="h-fertig" class="finish__title">
                   Alles abgegeben.
                 </h2>
-                <p>Schließ die Tour ab. Die Codebilder werden dann gelöscht und die Nummern beginnen wieder bei 1.</p>
+                <p>Schließ die Tour ab. Die QR-Codes werden dann gelöscht und die Nummern beginnen wieder bei 1.</p>
                 {confirmFinish ? (
                   <div class="row">
                     <button type="button" class="btn btn--primary" onClick={() => store.finishTour()}>
@@ -191,7 +191,7 @@ export function ListScreen({ store, busy, notice, onDismissNotice, onTake, onSho
           {busy ? 'Wird übernommen …' : 'Bild auswählen'}
         </button>
         <p class="dock__hint">
-          Schneller: im Versandcode auf <Icon name="teilen" size={15} /> Teilen tippen und Paketnummer wählen.
+          Schneller: beim QR-Code auf <Icon name="teilen" size={15} /> Teilen tippen und Paketnummer wählen.
         </p>
       </footer>
     </div>
@@ -212,7 +212,7 @@ function Empty({ onDemo }: { onDemo: () => void }) {
             <span class="kh-ziffer steps__n">1</span>
             <div>
               <h2>Beim Packen teilen</h2>
-              <p>Im Versandcode auf Teilen tippen und Paketnummer wählen.</p>
+              <p>Beim QR-Code in Vinted, DHL & Co. auf Teilen tippen und Paketnummer wählen.</p>
             </div>
           </li>
           <li>
@@ -225,7 +225,7 @@ function Empty({ onDemo }: { onDemo: () => void }) {
           <li>
             <span class="kh-ziffer steps__n">3</span>
             <div>
-              <h2>Am Schalter antippen</h2>
+              <h2>Im Paketshop antippen</h2>
               <p>Nummer antippen, Code zeigen, nach der Übergabe abhaken.</p>
             </div>
           </li>

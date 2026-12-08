@@ -27,13 +27,13 @@ export function InfoScreen({ store, onBack, onDemo }: Props) {
         <section class="prose">
           <h2>Beim Packen</h2>
           <p>
-            Öffne den Versandcode in der Vinted-, DHL-, Hermes- oder Kleinanzeigen-App oder mach einen Screenshot. Tippe
+            Öffne den QR-Code in der Vinted-, DHL-, Hermes- oder Kleinanzeigen-App oder mach einen Screenshot davon. Tippe
             auf Teilen und wähle Paketnummer. Die Nummer erscheint sofort. Schreib sie auf den Karton, den du gerade in der
             Hand hast.
           </p>
           <p>Mehrere Bilder auf einmal gehen auch. Dann zeigt die App jede Nummer einzeln mit ihrem Code.</p>
 
-          <h2>Am Schalter</h2>
+          <h2>Im Paketshop</h2>
           <p>
             Tippe die Nummer auf dem Karton an. Der Code erscheint groß. Dreh die Bildschirmhelligkeit hoch, falls der
             Scanner ihn nicht liest. Nach der Übergabe tippst du auf Abgegeben.
@@ -50,7 +50,7 @@ export function InfoScreen({ store, onBack, onDemo }: Props) {
         <section class="prose info__privacy" aria-labelledby="h-daten">
           <h2 id="h-daten">Was mit deinen Daten passiert</h2>
           <p>
-            Codebilder und Nummern bleiben im Speicher dieses Browsers. Es gibt kein Konto, keinen Upload und keine
+            QR-Codes und Nummern bleiben im Speicher dieses Browsers. Es gibt kein Konto, keinen Upload und keine
             Analyse. Wenn du eine Tour abschließt, werden die Bilder gelöscht.
           </p>
           <p>
