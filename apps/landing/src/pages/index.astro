@@ -1,0 +1,244 @@
+---
+import Base from '../layouts/Base.astro';
+import Mark from '../components/Mark.astro';
+import Barcode from '../components/Barcode.astro';
+import Box from '../components/Box.astro';
+import Phone from '../components/Phone.astro';
+import { APP_URL, ISSUE_URL, REPO_URL } from '../config';
+---
+
+<Base
+  title="Paketnummer – dieselbe Zahl auf Karton und Handy"
+  description="Mehrere Pakete abgeben, ohne am Schalter den richtigen Code zu suchen. Versandcode teilen, Nummer auf den Karton schreiben, antippen. Kostenlos, Open Source, ohne Konto."
+>
+  <main id="inhalt">
+    <!-- Das Etikett -->
+    <section class="wrap hero" aria-labelledby="titel">
+      <div class="label hero__label">
+        <div class="label__row label__row--head">
+          <a class="byline" href="#kleiner-handgriff">
+            <Mark size={28} />
+            <span>Ein Projekt von Kleiner Handgriff</span>
+          </a>
+          <span class="kh-feldname">Kostenlos · Open Source · ohne Konto</span>
+        </div>
+
+        <div class="hero__body">
+          <div class="hero__text field">
+            <span class="kh-feldname field__name">Paketnummer</span>
+            <h1 id="titel">Dieselbe Zahl auf Karton und Handy.</h1>
+            <p class="hero__lead">
+              Teil den Versandcode beim Packen an Paketnummer. Du bekommst sofort eine Nummer, die du auf den Karton
+              schreibst. Am Schalter tippst du sie an und zeigst den richtigen Code. Kein Suchen in der Galerie.
+            </p>
+            <div class="hero__cta">
+              <a class="btn btn--primary" href={APP_URL}>App öffnen</a>
+              <a class="btn btn--ghost" href="#so-gehts">So geht’s</a>
+            </div>
+            <p class="hero__note">Für Chrome auf Android. Auf anderen Geräten über „Bild auswählen“.</p>
+          </div>
+
+          <div class="hero__demo field">
+            <span class="kh-feldname field__name">Nr.</span>
+            <figure class="pair">
+              <Box digit="3" class="pair__box" />
+              <span class="pair__link" aria-hidden="true">
+                <span class="pair__line"></span>
+                <span class="pair__tag">gleiche Nummer</span>
+              </span>
+              <Phone mode="liste" n={3} class="pair__phone" />
+              <figcaption class="visually-hidden">
+                Ein Karton mit einer handgeschriebenen 3. Daneben ein Handy, in dem das Feld Nummer 3 hervorgehoben ist.
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="label__row label__row--foot">
+          <Barcode height={30} class="label__barcode" />
+          <span class="kh-feldname">Codes bleiben auf deinem Handy</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Drei Handgriffe -->
+    <section id="so-gehts" class="wrap steps" aria-labelledby="h-steps">
+      <h2 id="h-steps" class="h2">Drei Handgriffe, mehr nicht.</h2>
+
+      <ol class="steps__list">
+        <li class="step">
+          <span class="kh-ziffer step__n" aria-hidden="true">1</span>
+          <div class="step__text">
+            <h3>Beim Packen teilen</h3>
+            <p>
+              Öffne den Versandcode in der App des Marktplatzes oder Versanddienstes, oder mach einen Screenshot. Tippe auf
+              Teilen und wähle Paketnummer. Kein Abtippen, kein Zuschneiden.
+            </p>
+          </div>
+          <div class="step__visual" aria-hidden="true">
+            <div class="sheet">
+              <p class="sheet__title">Teilen mit</p>
+              <div class="sheet__apps">
+                <span class="sheet__app"><span class="sheet__icon"></span>Nachrichten</span>
+                <span class="sheet__app"><span class="sheet__icon"></span>E-Mail</span>
+                <span class="sheet__app sheet__app--hit"><span class="sheet__icon sheet__icon--mark"><Mark size={30} /></span>Paketnummer</span>
+                <span class="sheet__app"><span class="sheet__icon"></span>Notizen</span>
+              </div>
+            </div>
+          </div>
+        </li>
+
+        <li class="step">
+          <span class="kh-ziffer step__n" aria-hidden="true">2</span>
+          <div class="step__text">
+            <h3>Nummer auf den Karton</h3>
+            <p>
+              Die Nummer erscheint sofort, groß. Schreib sie auf den Karton, den du gerade in der Hand hast. Teilst du
+              denselben Code noch einmal, zeigt die App die bestehende Nummer statt einer neuen.
+            </p>
+          </div>
+          <div class="step__visual step__visual--pair" aria-hidden="true">
+            <Phone mode="neu" n={4} class="step__phone" />
+            <Box digit="4" class="step__box" />
+          </div>
+        </li>
+
+        <li class="step">
+          <span class="kh-ziffer step__n" aria-hidden="true">3</span>
+          <div class="step__text">
+            <h3>Am Schalter antippen</h3>
+            <p>
+              Tippe die Nummer vom Karton an. Der Code erscheint hell und unverändert. Nach der Übergabe tippst du auf
+              Abgegeben, und die Nummer wandert aus der Liste. Die Reihenfolge ist egal.
+            </p>
+          </div>
+          <div class="step__visual" aria-hidden="true">
+            <Phone mode="abgegeben" n={4} class="step__phone" />
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- Probier die Abgabe -->
+    <section class="tryout" aria-labelledby="h-try">
+      <div class="wrap tryout__inner">
+        <div class="tryout__intro">
+          <h2 id="h-try" class="h2">Probier die Abgabe.</h2>
+          <p>
+            Fünf Kartons stehen auf dem Tresen. Tipp sie in beliebiger Reihenfolge an, so wie sie dir gereicht werden. Ein
+            falscher Haken lässt sich zurücknehmen.
+          </p>
+        </div>
+        <div class="tryout__row" data-tryout>
+          {
+            [1, 2, 3, 4, 5].map((n) => (
+              <button type="button" class="tag" data-n={n} aria-pressed="false" aria-label={`Nummer ${n}`}>
+                <span class="kh-feldname tag__name">Nr.</span>
+                <span class="kh-ziffer tag__num">{n}</span>
+                <span class="tag__foot">Antippen</span>
+                <span class="tag__stamp" aria-hidden="true">Abgegeben</span>
+              </button>
+            ))
+          }
+        </div>
+        <p class="tryout__status" aria-live="polite" data-status>0 von 5 abgegeben.</p>
+      </div>
+    </section>
+
+    <!-- Daten -->
+    <section class="wrap privacy" aria-labelledby="h-daten">
+      <div class="label privacy__label">
+        <div class="label__row label__row--head">
+          <span class="kh-feldname">Inhalt</span>
+          <span class="kh-feldname">Versandcodes mit Adressen</span>
+        </div>
+        <div class="privacy__body">
+          <h2 id="h-daten" class="h2">Deine Codes bleiben auf deinem Handy.</h2>
+          <p class="privacy__lead">
+            Versandcodes enthalten Adressen. Deshalb gibt es bei Paketnummer keinen Server, der sie empfängt. Alles liegt im
+            Speicher deines Browsers. Schließt du eine Tour ab, werden die Bilder gelöscht.
+          </p>
+          <dl class="facts">
+            <div><dt>Konto</dt><dd>keins</dd></div>
+            <div><dt>Upload</dt><dd>keiner</dd></div>
+            <div><dt>Analyse, Werbung</dt><dd>nichts davon</dd></div>
+            <div><dt>Quellcode</dt><dd>offen, MIT-Lizenz</dd></div>
+          </dl>
+          <p class="privacy__links">
+            <a href="/datenschutz">Was genau mit deinen Daten passiert</a>
+            <a href={REPO_URL} rel="noreferrer">Im Code nachprüfen</a>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Grenzen -->
+    <section class="wrap limits" aria-labelledby="h-grenzen">
+      <h2 id="h-grenzen" class="h2">Was Paketnummer nicht kann.</h2>
+      <ul class="limits__list">
+        <li>
+          <h3>Den Karton erkennen</h3>
+          <p>Welcher Code in welchen Karton gehört, weißt nur du. Darum kommt die Nummer beim Packen auf genau diesen Karton.</p>
+        </li>
+        <li>
+          <h3>Den Scan bestätigen</h3>
+          <p>Der Haken ist deine eigene Notiz. Ob DHL, Hermes oder andere das Paket erfasst haben, siehst du in deren App.</p>
+        </li>
+        <li>
+          <h3>Teilen auf dem iPhone</h3>
+          <p>Das Teilen-Menü funktioniert mit Chrome auf Android. Auf anderen Geräten wählst du das Bild aus der Galerie.</p>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Testphase -->
+    <section class="wrap join" aria-labelledby="h-test">
+      <div class="join__inner">
+        <div>
+          <h2 id="h-test" class="h2">Gerade in der Testphase.</h2>
+          <p>
+            Bis zum 7. Februar 2027 suche ich Leute, die regelmäßig drei oder mehr Pakete auf einmal abgeben. Nutz
+            Paketnummer bei zwei Abgaben und erzähl, was gehakt hat. Ohne Anmeldung, ohne Formular.
+          </p>
+        </div>
+        <div class="join__cta">
+          <a class="btn btn--primary" href={APP_URL}>App öffnen</a>
+          <a class="btn btn--ghost" href={ISSUE_URL} rel="noreferrer">Rückmeldung auf GitHub</a>
+          <p class="join__hint">Bitte keine Codes oder Adressen in die Rückmeldung schreiben.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="kleiner-handgriff" class="wrap umbrella" aria-labelledby="h-kh">
+      <Mark size={56} />
+      <div>
+        <h2 id="h-kh" class="umbrella__title">Kleiner Handgriff</h2>
+        <p>
+          Kleine digitale Werkzeuge für Handgriffe, die unnötig umständlich sind. Jedes fügt sich in den Ablauf ein, den du
+          schon hast. Paketnummer ist das erste.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const row = document.querySelector<HTMLElement>('[data-tryout]');
+    const status = document.querySelector<HTMLElement>('[data-status]');
+    if (row && status) {
+      const tags = Array.from(row.querySelectorAll<HTMLButtonElement>('.tag'));
+      const update = () => {
+        const done = tags.filter((t) => t.getAttribute('aria-pressed') === 'true').length;
+        status.textContent =
+          done === tags.length ? 'Alle fünf abgegeben. So schnell geht es am Schalter.' : `${done} von 5 abgegeben.`;
+      };
+      for (const tag of tags) {
+        tag.addEventListener('click', () => {
+          const on = tag.getAttribute('aria-pressed') === 'true';
+          tag.setAttribute('aria-pressed', String(!on));
+          tag.querySelector('.tag__foot')!.textContent = on ? 'Antippen' : 'Zurück';
+          update();
+        });
+      }
+    }
+  </script>
+</Base>

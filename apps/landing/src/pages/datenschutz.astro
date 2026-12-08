@@ -1,0 +1,79 @@
+---
+import Base from '../layouts/Base.astro';
+import Mark from '../components/Mark.astro';
+import { CONTACT, REPO_URL } from '../config';
+---
+
+<Base
+  title="Was passiert mit deinen Daten – Paketnummer"
+  description="Paketnummer speichert Versandcodes nur auf deinem Gerät. Kein Konto, kein Upload, keine Analyse."
+>
+  <main id="inhalt" class="wrap doc">
+    <div class="doc__top">
+      <a href="/"><Mark size={26} /> Paketnummer</a>
+    </div>
+
+    <h1>Was passiert mit deinen Daten?</h1>
+    <p class="doc__lead">
+      Kurz: Deine Versandcodes verlassen dein Handy nicht. Paketnummer hat kein Konto, keinen Upload und keine Analyse.
+    </p>
+
+    <div class="doc__body">
+      <h2>In der App</h2>
+      <ul>
+        <li>
+          Wenn du einen Code teilst oder ein Bild auswählst, speichert die App das Bild und die vergebene Nummer im Speicher
+          deines Browsers (IndexedDB). Es wird nicht an einen Server geschickt.
+        </li>
+        <li>
+          Beim Teilen nimmt der Service Worker der App das Bild auf deinem Gerät entgegen. Die Anfrage erreicht das Netz
+          nicht.
+        </li>
+        <li>
+          Um doppelt geteilte Codes zu erkennen, liest die App auf deinem Gerät den Inhalt des Codes und speichert davon nur
+          eine Prüfsumme, nicht den Inhalt selbst.
+        </li>
+        <li>Schließt du eine Tour ab, löscht die App die Codebilder. Du kannst sie auch jederzeit über die Browser-Einstellungen löschen („Websitedaten löschen“).</li>
+        <li>Die App setzt keine Cookies, nutzt keine Analyse- oder Werbedienste und lädt keine Schriften oder Skripte von fremden Servern.</li>
+      </ul>
+
+      <h2>Auf dieser Website</h2>
+      <p>
+        Diese Seite und die App liegen bei Vercel Inc. (USA). Beim Aufruf verarbeitet Vercel technisch notwendige
+        Zugriffsdaten, zum Beispiel IP-Adresse, Zeitpunkt, aufgerufene Adresse und Browsertyp, um die Seite auszuliefern
+        und vor Missbrauch zu schützen. Rechtsgrundlage ist das berechtigte Interesse an einem sicheren Betrieb (Art. 6
+        Abs. 1 lit. f DSGVO). Näheres in der Datenschutzerklärung von Vercel.
+      </p>
+      <p>Diese Website setzt keine Cookies und bindet keine Inhalte von Dritten ein.</p>
+
+      <h2>Rückmeldungen</h2>
+      <p>
+        Rückmeldungen laufen über öffentliche Issues auf GitHub. Dafür gelten die Bedingungen von GitHub. Bitte schreib dort
+        keine Versandcodes, Adressen oder andere persönliche Angaben hinein.
+      </p>
+
+      <h2>Quellcode</h2>
+      <p>
+        Was die App tut, kannst du im <a href={REPO_URL} rel="noreferrer">offenen Quellcode</a> nachprüfen. Die Stellen zum
+        Speichern und Teilen sind dort im README verlinkt.
+      </p>
+
+      <h2>Verantwortlich und Kontakt</h2>
+      <p>
+        Paketnummer ist ein privates, nicht kommerzielles Projekt von Kleiner Handgriff, ohne Einnahmen.
+        {CONTACT ? (
+          <> Kontakt: <a href={`mailto:${CONTACT}`}>{CONTACT}</a>.</>
+        ) : (
+          <> Kontakt: <span class="placeholder">[Projekt-Mailadresse eintragen]</span>.</>
+        )}
+      </p>
+      <p>
+        Du hast das Recht auf Auskunft, Berichtigung, Löschung und Einschränkung der Verarbeitung sowie auf Beschwerde bei
+        einer Datenschutz-Aufsichtsbehörde. Da die App keine Daten über dich auf einem Server speichert, liegen alle
+        App-Daten ausschließlich auf deinem Gerät.
+      </p>
+
+      <p class="doc__stand">Stand: Dezember 2026</p>
+    </div>
+  </main>
+</Base>

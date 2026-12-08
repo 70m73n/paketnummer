@@ -1,0 +1,30 @@
+---
+// Nachbau eines App-Bildschirms in HTML, kein Screenshot.
+interface Props { mode: 'liste' | 'neu' | 'abgegeben'; n: number; class?: string }
+const { mode, n, class: cls = '' } = Astro.props;
+---
+<div class={`phone phone--${mode} ${cls}`} aria-hidden="true">
+  <div class="phone__screen">
+    {mode === 'neu' ? (
+      <div class="ph-label">
+        <div class="ph-head"><span>Neue Nummer</span><span>Nr.</span></div>
+        <p class="ph-say">Schreib die {n} auf den Karton in deiner Hand.</p>
+        <span class="ph-big">{n}</span>
+      </div>
+    ) : (
+      <>
+        <div class="ph-top"><span class="ph-wm">Paketnummer</span></div>
+        <div class="ph-tally"><span><b>{mode === 'abgegeben' ? 2 : 3}</b> offen</span><span><b>{mode === 'abgegeben' ? 1 : 0}</b> abgegeben</span></div>
+        <div class="ph-grid">
+          {[n - 2, n - 1, n].map((x) => (
+            <span class={`ph-tile${x === n ? ' ph-tile--hit' : ''}${x === n && mode === 'abgegeben' ? ' ph-tile--done' : ''}`}>
+              <span class="ph-nr">Nr.</span>
+              <span class="ph-num">{x}</span>
+              {x === n && mode === 'abgegeben' ? <span class="ph-stamp">Abgegeben</span> : <span class="ph-go">Zeigen</span>}
+            </span>
+          ))}
+        </div>
+      </>
+    )}
+  </div>
+</div>

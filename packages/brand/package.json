@@ -1,0 +1,18 @@
+{
+  "name": "@paketnummer/brand",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Gemeinsame Markenbausteine von Kleiner Handgriff: Farben, Schriften, Bildmarke.",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    "./tokens.css": "./tokens.css",
+    "./fonts.css": "./fonts.css",
+    "./logo.svg": "./logo.svg",
+    "./mark": "./mark.js"
+  },
+  "dependencies": {
+    "@fontsource/atkinson-hyperlegible-next": "^5.3.1",
+    "@fontsource/bricolage-grotesque": "^5.3.1"
+  }
+}

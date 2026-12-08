@@ -1,0 +1,17 @@
+---
+interface Props { size?: number; label?: string }
+const { size = 32, label } = Astro.props;
+---
+<svg
+  viewBox="0 0 1024 1024"
+  width={size}
+  height={size}
+  role={label ? 'img' : undefined}
+  aria-label={label}
+  aria-hidden={label ? undefined : 'true'}
+  class="mark"
+>
+  <path fill="var(--kh-waldgruen)" d="M134 128H509V237H248V520H134Z" />
+  <rect fill="var(--kh-ocker)" x="329" y="347" width="351" height="357" />
+  <path fill="var(--kh-waldgruen)" d="M766 520H885V900H509V790H766Z" />
+</svg>

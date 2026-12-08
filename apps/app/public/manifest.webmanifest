@@ -1,0 +1,29 @@
+{
+  "id": "/",
+  "name": "Paketnummer",
+  "short_name": "Paketnummer",
+  "description": "Versandcode teilen, Nummer auf den Karton schreiben, am Schalter antippen. Alles bleibt auf deinem Handy.",
+  "lang": "de",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F7F1E5",
+  "theme_color": "#23473D",
+  "categories": ["utilities", "productivity"],
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "share_target": {
+    "action": "/teilen",
+    "method": "POST",
+    "enctype": "multipart/form-data",
+    "params": {
+      "files": [
+        { "name": "code", "accept": ["image/png", "image/jpeg", "image/webp", "image/*"] }
+      ]
+    }
+  }
+}

@@ -1,0 +1,54 @@
+---
+import '@paketnummer/brand/fonts.css';
+import '@paketnummer/brand/tokens.css';
+import '../styles/landing.css';
+import Mark from '../components/Mark.astro';
+import { REPO_URL } from '../config';
+
+interface Props {
+  title: string;
+  description: string;
+}
+const { title, description } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="theme-color" content="#23473D" />
+    <meta name="referrer" content="no-referrer" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="de_DE" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  </head>
+  <body>
+    <a class="skip" href="#inhalt">Zum Inhalt</a>
+    <slot />
+    <footer class="footer">
+      <div class="wrap footer__inner">
+        <div class="footer__brand">
+          <Mark size={40} />
+          <div>
+            <p class="footer__name">Kleiner Handgriff</p>
+            <p class="footer__claim">Kleine Werkzeuge für den Alltag.</p>
+          </div>
+        </div>
+        <nav class="footer__nav" aria-label="Weitere Seiten">
+          <a href="/">Paketnummer</a>
+          <a href="/datenschutz">Datenschutz</a>
+          <a href={REPO_URL} rel="noreferrer">Quellcode</a>
+          <a href={`${REPO_URL.replace(/\/$/, '')}/blob/main/LICENSE`} rel="noreferrer">MIT-Lizenz</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

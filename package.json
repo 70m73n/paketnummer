@@ -1,0 +1,21 @@
+{
+  "name": "paketnummer",
+  "private": true,
+  "description": "Versandcodes Kartons zuordnen. Kostenlos, Open Source, ohne Konto. Ein Projekt von Kleiner Handgriff.",
+  "license": "MIT",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev:landing": "npm run dev -w @paketnummer/landing",
+    "dev:app": "npm run dev -w @paketnummer/app",
+    "build": "npm run build -w @paketnummer/landing && npm run build -w @paketnummer/app",
+    "check": "npm run check -w @paketnummer/app && npm run check -w @paketnummer/landing",
+    "test": "npm run test -w @paketnummer/app",
+    "icons": "node scripts/make-icons.mjs"
+  }
+}

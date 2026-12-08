@@ -1,0 +1,8 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "app", "runtimeExecutable": "npm", "runtimeArgs": ["run", "dev:app"], "port": 5174 },
+    { "name": "app-build", "runtimeExecutable": "npm", "runtimeArgs": ["run", "preview", "-w", "@paketnummer/app"], "port": 4174 },
+    { "name": "landing", "runtimeExecutable": "npm", "runtimeArgs": ["run", "dev:landing"], "port": 4321 }
+  ]
+}

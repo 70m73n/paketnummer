@@ -1,0 +1,106 @@
+/* Kleiner Handgriff – gemeinsame Gestaltungswerte.
+ * Welt von Paketnummer: Versandetikett. Weiße Felder, kräftige Linien in Waldgrün,
+ * Ocker nur als Markierung, Ziffern so groß wie eine Leitzahl. */
+
+:root {
+  /* Markenfarben (verbindlich) */
+  --kh-waldgruen: #23473d;
+  --kh-creme: #f7f1e5;
+  --kh-ocker: #c79b46;
+  --kh-dunkelgruen: #262c28;
+
+  /* Abgeleitet */
+  --kh-etikett: #fffdf8; /* Etikettenpapier */
+  --kh-ocker-hell: #ecd9b0; /* Ocker auf Creme, für ruhige Markierungsflächen */
+  --kh-gruen-tief: #18322b; /* gedrückte Schaltfläche */
+  --kh-text-leise: #4a5a52; /* Nebentext, aus Waldgrün getönt, 7:1 auf Creme */
+  --kh-linie-leise: #c9c2b2; /* Hilfslinien innerhalb eines Felds */
+
+  /* Linien */
+  --kh-rahmen: 3px;
+  --kh-feld: 2px;
+  --kh-radius: 2px;
+
+  /* Schrift */
+  --kh-display: 'Bricolage Grotesque', 'Atkinson Hyperlegible Next', system-ui, sans-serif;
+  --kh-text: 'Atkinson Hyperlegible Next', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  /* Abstände (4er-Raster) */
+  --kh-1: 4px;
+  --kh-2: 8px;
+  --kh-3: 12px;
+  --kh-4: 16px;
+  --kh-5: 24px;
+  --kh-6: 32px;
+  --kh-7: 48px;
+  --kh-8: 64px;
+  --kh-9: 96px;
+
+  --kh-ease: cubic-bezier(0.16, 1, 0.3, 1);
+
+  color-scheme: light;
+  accent-color: var(--kh-waldgruen);
+  caret-color: var(--kh-waldgruen);
+}
+
+::selection {
+  background: var(--kh-ocker);
+  color: var(--kh-dunkelgruen);
+}
+
+:focus-visible {
+  outline: 3px solid var(--kh-ocker);
+  outline-offset: 3px;
+}
+
+html {
+  scrollbar-color: var(--kh-waldgruen) var(--kh-creme);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/* Feldbezeichner wie auf einem Versandetikett: „Nr.“, „Von“, „Inhalt“ */
+.kh-feldname {
+  font-family: var(--kh-text);
+  font-weight: 700;
+  font-size: 0.8125rem;
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+  color: var(--kh-waldgruen);
+}
+
+.kh-ziffer {
+  font-family: var(--kh-display);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums lining-nums;
+  line-height: 0.82;
+  letter-spacing: -0.04em;
+  color: var(--kh-waldgruen);
+}
+
+/* Strichcode-Streifen als Trenner, rein dekorativ */
+.kh-strichcode {
+  height: 28px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--kh-dunkelgruen) 0 2px,
+    transparent 2px 5px,
+    var(--kh-dunkelgruen) 5px 9px,
+    transparent 9px 11px,
+    var(--kh-dunkelgruen) 11px 12px,
+    transparent 12px 16px,
+    var(--kh-dunkelgruen) 16px 19px,
+    transparent 19px 22px
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
