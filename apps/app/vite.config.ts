@@ -17,8 +17,8 @@ function serviceWorker(): Plugin {
       const precache = ['/', '/index.html', ...[...files, ...publicFiles].map((f) => '/' + f)];
       const version = createHash('sha256').update(precache.join('|')).digest('hex').slice(0, 10);
       const source = readFileSync(template, 'utf8')
-        .replace('__PRECACHE__', JSON.stringify([...new Set(precache)]))
-        .replace('__VERSION__', version);
+        .replaceAll('__PRECACHE__', JSON.stringify([...new Set(precache)]))
+        .replaceAll('__VERSION__', version);
       this.emitFile({ type: 'asset', fileName: 'sw.js', source });
     },
   };

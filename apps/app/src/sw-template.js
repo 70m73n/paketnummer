@@ -7,7 +7,7 @@
  *    leitet auf die App um. Das Bild wird an keinen Server geschickt.
  * 2. Offline: Die App-Dateien werden beim Installieren zwischengespeichert.
  *
- * __PRECACHE__ und __VERSION__ ersetzt der Build (vite.config.ts).
+ * Dateiliste und Version setzt der Build ein (vite.config.ts).
  */
 const VERSION = '__VERSION__';
 const PRECACHE = __PRECACHE__;
