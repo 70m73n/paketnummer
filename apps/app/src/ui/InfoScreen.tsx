@@ -2,7 +2,7 @@ import type { Store } from '../lib/store';
 import { Icon, Mark } from './parts';
 
 const LANDING = import.meta.env.VITE_LANDING_URL ?? 'https://paketnummer.vercel.app';
-const REPO = import.meta.env.VITE_REPO_URL ?? 'https://github.com/';
+const REPO = import.meta.env.VITE_REPO_URL ?? 'https://github.com/70m73n/paketnummer';
 
 interface Props {
   store: Store;
