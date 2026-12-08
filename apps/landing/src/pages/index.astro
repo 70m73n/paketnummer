@@ -8,8 +8,8 @@ import { APP_URL, ISSUE_URL, REPO_URL } from '../config';
 ---
 
 <Base
-  title="Paketnummer – dieselbe Zahl auf Karton und Handy"
-  description="Mehrere Pakete abgeben, ohne am Schalter den richtigen Code zu suchen. Versandcode teilen, Nummer auf den Karton schreiben, antippen. Kostenlos, Open Source, ohne Konto."
+  title="Paketnummer: Welcher QR-Code gehört zu welchem Paket?"
+  description="Paketnummer gibt jedem Versand-QR-Code auf deinem Handy eine kurze Nummer. Die schreibst du auf den Karton und tippst sie im Paketshop an. Kostenlos, ohne Anmeldung."
 >
   <main id="inhalt">
     <!-- Das Etikett -->
@@ -20,22 +20,27 @@ import { APP_URL, ISSUE_URL, REPO_URL } from '../config';
             <Mark size={28} />
             <span>Ein Projekt von Kleiner Handgriff</span>
           </a>
-          <span class="kh-feldname">Kostenlos · Open Source · ohne Konto</span>
+          <span class="kh-feldname">Kostenlos und ohne Anmeldung</span>
         </div>
 
         <div class="hero__body">
           <div class="hero__text field">
             <span class="kh-feldname field__name">Paketnummer</span>
-            <h1 id="titel">Dieselbe Zahl auf Karton und Handy.</h1>
+            <h1 id="titel">Welcher <span class="nowrap">QR-Code</span> gehört zu welchem Paket?</h1>
             <p class="hero__lead">
-              Teil den Versandcode beim Packen an Paketnummer. Du bekommst sofort eine Nummer, die du auf den Karton
-              schreibst. Am Schalter tippst du sie an und zeigst den richtigen Code. Kein Suchen in der Galerie.
+              Paketnummer gibt jedem <span class="nowrap">Versand-QR-Code</span> auf deinem Handy eine kurze Nummer. Die schreibst du beim Packen auf
+              den Karton. Im Paketshop tippst du die Nummer an und zeigst den passenden Code.
             </p>
             <div class="hero__cta">
               <a class="btn btn--primary" href={APP_URL}>App öffnen</a>
               <a class="btn btn--ghost" href="#so-gehts">So geht’s</a>
             </div>
-            <p class="hero__note">Für Chrome auf Android. Auf anderen Geräten über „Bild auswählen“.</p>
+            <p class="hero__note hero__note--phone">
+              Läuft im Browser, du brauchst keinen Play Store. Am besten mit Chrome auf Android.
+            </p>
+            <p class="hero__note hero__note--desk">
+              Paketnummer ist für das Handy gemacht. Öffne diese Seite dort: <strong>paketnummer.vercel.app</strong>
+            </p>
           </div>
 
           <div class="hero__demo field">
@@ -44,11 +49,11 @@ import { APP_URL, ISSUE_URL, REPO_URL } from '../config';
               <Box digit="3" class="pair__box" />
               <span class="pair__link" aria-hidden="true">
                 <span class="pair__line"></span>
-                <span class="pair__tag">gleiche Nummer</span>
+                <span class="pair__tag">Nr. 3 = Code 3</span>
               </span>
-              <Phone mode="liste" n={3} class="pair__phone" />
+              <Phone mode="zeigen" n={3} class="pair__phone" />
               <figcaption class="visually-hidden">
-                Ein Karton mit einer handgeschriebenen 3. Daneben ein Handy, in dem das Feld Nummer 3 hervorgehoben ist.
+                Ein Karton mit einer handgeschriebenen 3. Daneben ein Handy, das zur Nummer 3 den passenden QR-Code zeigt.
               </figcaption>
             </figure>
           </div>
@@ -61,9 +66,9 @@ import { APP_URL, ISSUE_URL, REPO_URL } from '../config';
       </div>
     </section>
 
-    <!-- Drei Handgriffe -->
+    <!-- So funktioniert es -->
     <section id="so-gehts" class="wrap steps" aria-labelledby="h-steps">
-      <h2 id="h-steps" class="h2">Drei Handgriffe, mehr nicht.</h2>
+      <h2 id="h-steps" class="h2">So funktioniert es</h2>
 
       <ol class="steps__list">
         <li class="step">
@@ -71,8 +76,8 @@ import { APP_URL, ISSUE_URL, REPO_URL } from '../config';
           <div class="step__text">
             <h3>Beim Packen teilen</h3>
             <p>
-              Öffne den Versandcode in der App des Marktplatzes oder Versanddienstes, oder mach einen Screenshot. Tippe auf
-              Teilen und wähle Paketnummer. Kein Abtippen, kein Zuschneiden.
+              Öffne den QR-Code zum Beispiel in Vinted, Kleinanzeigen oder der DHL-App, oder mach einen Screenshot davon.
+              Tippe auf Teilen und wähle Paketnummer.
             </p>
           </div>
           <div class="step__visual" aria-hidden="true">
@@ -106,10 +111,10 @@ import { APP_URL, ISSUE_URL, REPO_URL } from '../config';
         <li class="step">
           <span class="kh-ziffer step__n" aria-hidden="true">3</span>
           <div class="step__text">
-            <h3>Am Schalter antippen</h3>
+            <h3>Im Paketshop antippen</h3>
             <p>
-              Tippe die Nummer vom Karton an. Der Code erscheint hell und unverändert. Nach der Übergabe tippst du auf
-              Abgegeben, und die Nummer wandert aus der Liste. Die Reihenfolge ist egal.
+              Tippe die Nummer an, die auf dem Karton steht. Der QR-Code erscheint groß und unverändert. Nach der Übergabe
+              tippst du auf Abgegeben. In welcher Reihenfolge du die Pakete abgibst, ist egal.
             </p>
           </div>
           <div class="step__visual" aria-hidden="true">
@@ -125,8 +130,8 @@ import { APP_URL, ISSUE_URL, REPO_URL } from '../config';
         <div class="tryout__intro">
           <h2 id="h-try" class="h2">Probier die Abgabe.</h2>
           <p>
-            Fünf Kartons stehen auf dem Tresen. Tipp sie in beliebiger Reihenfolge an, so wie sie dir gereicht werden. Ein
-            falscher Haken lässt sich zurücknehmen.
+            Fünf Kartons stehen auf dem Tresen. Tipp sie in der Reihenfolge an, in der du sie abgibst. Einen falschen Haken
+            kannst du zurücknehmen.
           </p>
         </div>
         <div class="tryout__row" data-tryout>
@@ -150,13 +155,13 @@ import { APP_URL, ISSUE_URL, REPO_URL } from '../config';
       <div class="label privacy__label">
         <div class="label__row label__row--head">
           <span class="kh-feldname">Inhalt</span>
-          <span class="kh-feldname">Versandcodes mit Adressen</span>
+          <span class="kh-feldname">QR-Codes mit Adressen</span>
         </div>
         <div class="privacy__body">
           <h2 id="h-daten" class="h2">Deine Codes bleiben auf deinem Handy.</h2>
           <p class="privacy__lead">
-            Versandcodes enthalten Adressen. Deshalb gibt es bei Paketnummer keinen Server, der sie empfängt. Alles liegt im
-            Speicher deines Browsers. Schließt du eine Tour ab, werden die Bilder gelöscht.
+            Auf Versand-QR-Codes stehen Adressen. Deshalb schickt Paketnummer sie nirgendwohin. Die Bilder liegen nur im
+            Speicher deines Browsers und werden gelöscht, wenn du eine Tour abschließt.
           </p>
           <dl class="facts">
             <div><dt>Konto</dt><dd>keins</dd></div>
@@ -186,7 +191,7 @@ import { APP_URL, ISSUE_URL, REPO_URL } from '../config';
         </li>
         <li>
           <h3>Teilen auf dem iPhone</h3>
-          <p>Das Teilen-Menü funktioniert mit Chrome auf Android. Auf anderen Geräten wählst du das Bild aus der Galerie.</p>
+          <p>Das Teilen-Menü funktioniert mit Chrome auf Android. Auf dem iPhone wählst du den Screenshot aus der Galerie.</p>
         </li>
       </ul>
     </section>
@@ -195,10 +200,10 @@ import { APP_URL, ISSUE_URL, REPO_URL } from '../config';
     <section class="wrap join" aria-labelledby="h-test">
       <div class="join__inner">
         <div>
-          <h2 id="h-test" class="h2">Gerade in der Testphase.</h2>
+          <h2 id="h-test" class="h2">Gerade in der Testphase</h2>
           <p>
-            Bis zum 7. Februar 2027 suche ich Leute, die regelmäßig drei oder mehr Pakete auf einmal abgeben. Nutz
-            Paketnummer bei zwei Abgaben und erzähl, was gehakt hat. Ohne Anmeldung, ohne Formular.
+            Bis zum 7. Februar 2027 wird Paketnummer getestet. Gesucht sind Leute, die regelmäßig drei oder mehr Pakete
+            auf einmal abgeben. Nutz die App bei zwei Abgaben und schreib danach, was gehakt hat.
           </p>
         </div>
         <div class="join__cta">
@@ -214,8 +219,8 @@ import { APP_URL, ISSUE_URL, REPO_URL } from '../config';
       <div>
         <h2 id="h-kh" class="umbrella__title">Kleiner Handgriff</h2>
         <p>
-          Kleine digitale Werkzeuge für Handgriffe, die unnötig umständlich sind. Jedes fügt sich in den Ablauf ein, den du
-          schon hast. Paketnummer ist das erste.
+          Kleine digitale Werkzeuge für Handgriffe, die unnötig umständlich sind. Jedes passt in den Ablauf, den du schon
+          hast. Paketnummer ist das erste, kostenlos und mit offenem Quellcode.
         </p>
       </div>
     </section>
@@ -229,7 +234,7 @@ import { APP_URL, ISSUE_URL, REPO_URL } from '../config';
       const update = () => {
         const done = tags.filter((t) => t.getAttribute('aria-pressed') === 'true').length;
         status.textContent =
-          done === tags.length ? 'Alle fünf abgegeben. So schnell geht es am Schalter.' : `${done} von 5 abgegeben.`;
+          done === tags.length ? 'Alle fünf abgegeben.' : `${done} von 5 abgegeben.`;
       };
       for (const tag of tags) {
         tag.addEventListener('click', () => {

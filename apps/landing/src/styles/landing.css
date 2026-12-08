@@ -172,12 +172,12 @@ a:hover {
 .hero__text h1 {
   font-family: var(--kh-display);
   font-weight: 800;
-  font-size: clamp(2.75rem, 7.4vw, 5.75rem);
+  font-size: clamp(2.5rem, 6.6vw, 4.9rem);
   line-height: 0.94;
   letter-spacing: -0.04em;
   color: var(--kh-waldgruen);
   text-wrap: balance;
-  max-width: 11ch;
+  max-width: 13ch;
 }
 .hero__lead {
   margin-top: var(--kh-5);
@@ -194,6 +194,17 @@ a:hover {
   margin-top: var(--kh-3);
   font-size: 0.9375rem;
   color: var(--kh-text-leise);
+}
+.hero__note--desk {
+  display: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .hero__note--phone {
+    display: none;
+  }
+  .hero__note--desk {
+    display: block;
+  }
 }
 .hero__demo {
   border-top: var(--kh-feld) solid var(--kh-waldgruen);
@@ -438,6 +449,57 @@ a:hover {
   line-height: 0.8;
   letter-spacing: -0.04em;
   color: var(--kh-waldgruen);
+}
+
+.phone__screen:has(.ph-show) {
+  padding: 9% 0 0;
+  background: #fff;
+}
+.ph-show {
+  flex: 1;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+}
+.ph-showbar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.5em;
+  padding: 0.4em 0.9em;
+  background: var(--kh-creme);
+  border-bottom: 2px solid var(--kh-waldgruen);
+  font-weight: 700;
+  color: var(--kh-waldgruen);
+}
+.ph-showbar b {
+  font-family: var(--kh-display);
+  font-weight: 800;
+  font-size: 3.2em;
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+}
+.ph-code {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 0.8em;
+  padding: 1em;
+  color: #333;
+  font-size: 0.95em;
+}
+.ph-code svg {
+  width: 78%;
+  max-width: 170px;
+  justify-self: center;
+}
+.ph-done {
+  margin: 0 0.8em 0.9em;
+  padding: 0.7em;
+  background: var(--kh-waldgruen);
+  color: var(--kh-creme);
+  font-weight: 700;
+  font-size: 1.1em;
+  text-align: center;
 }
 
 /* ---------- Drei Handgriffe ---------- */
@@ -950,4 +1012,8 @@ a:hover {
     display: grid;
     align-items: center;
   }
+}
+
+.nowrap {
+  white-space: nowrap;
 }
