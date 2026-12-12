@@ -1,5 +1,5 @@
 import type { Store } from '../lib/store';
-import { Icon, Mark } from './parts';
+import { Icon } from './parts';
 
 const LANDING = import.meta.env.VITE_LANDING_URL ?? 'https://paketnummer.vercel.app';
 const REPO = import.meta.env.VITE_REPO_URL ?? 'https://github.com/70m73n/paketnummer';
@@ -74,8 +74,7 @@ export function InfoScreen({ store, onBack, onDemo }: Props) {
         </section>
 
         <footer class="byline">
-          <Mark size={22} />
-          <span>Ein Projekt von Kleiner Handgriff · kostenlos und Open Source</span>
+          <span>Ein Projekt von <strong>TOM10</strong> · kostenlos und Open Source</span>
         </footer>
       </main>
     </div>
