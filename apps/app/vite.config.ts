@@ -13,7 +13,10 @@ function serviceWorker(): Plugin {
     apply: 'build',
     generateBundle(_opts, bundle) {
       const files = Object.keys(bundle).filter((f) => !f.endsWith('.map'));
-      const publicFiles = ['manifest.webmanifest', 'favicon.svg', 'icons/icon-192.png', 'icons/icon-512.png'];
+      const publicFiles = [
+        'manifest.webmanifest', 'favicon.svg', 'icons/icon-192.png', 'icons/icon-512.png',
+        'icons/maskable-512.png', 'icons/apple-touch-icon.png',
+      ];
       const precache = ['/', '/index.html', ...[...files, ...publicFiles].map((f) => '/' + f)];
       const version = createHash('sha256').update(precache.join('|')).digest('hex').slice(0, 10);
       const source = readFileSync(template, 'utf8')

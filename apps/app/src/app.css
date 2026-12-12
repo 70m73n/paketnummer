@@ -1,4 +1,20 @@
-/* Paketnummer – App. Welt: Versandetikett. */
+/* Paketnummer bleibt ein Versandetikett. Die App übernimmt die ruhigen
+   TOM10-Flächen aus Knipsa; die Landingpage behält ihre eigenen Werte. */
+:root {
+  --kh-waldgruen: #002e22;
+  --kh-creme: #fcf3e5;
+  --kh-ocker: #f8a512;
+  --kh-dunkelgruen: #002e22;
+  --kh-etikett: #fffefa;
+  --kh-ocker-hell: #f6e5bb;
+  --kh-gruen-tief: #001f19;
+  --kh-text-leise: #405a50;
+  --kh-linie-leise: #d8d2c6;
+  --kh-rahmen: 2px;
+  --kh-feld: 1px;
+  --kh-radius: 14px;
+}
+
 
 *,
 *::before,
@@ -86,6 +102,30 @@ img {
   color: var(--kh-waldgruen);
 }
 
+.list > .topbar {
+  min-height: 76px;
+  margin-bottom: var(--kh-4);
+  padding-block: 14px;
+  color: var(--kh-creme);
+  background: var(--kh-waldgruen);
+  background-image: radial-gradient(ellipse at 80% 130%, #235b47, transparent 68%);
+}
+.list > .topbar :is(.wordmark, .iconbtn) {
+  color: inherit;
+}
+.list > .topbar .mark path {
+  fill: currentColor;
+}
+.list > .topbar .iconbtn:active {
+  background: #104737;
+}
+:focus-visible {
+  outline-color: var(--kh-waldgruen);
+}
+.list > .topbar :focus-visible {
+  outline-color: var(--kh-ocker);
+}
+
 .topbar__title {
   font-family: var(--kh-display);
   font-weight: 800;
@@ -131,9 +171,9 @@ img {
   align-items: center;
   justify-content: center;
   gap: var(--kh-2);
-  min-height: 52px;
+  min-height: 56px;
   padding: 0 var(--kh-5);
-  border: var(--kh-feld) solid var(--kh-waldgruen);
+  border: 2px solid var(--kh-waldgruen);
   border-radius: var(--kh-radius);
   font-weight: 700;
   font-size: 1.0625rem;
@@ -152,7 +192,15 @@ img {
 }
 .btn--primary {
   background: var(--kh-waldgruen);
+  background-image: linear-gradient(165deg, #104737, var(--kh-waldgruen) 68%);
+  border-color: transparent;
   color: var(--kh-creme);
+  box-shadow: inset 0 1px 1px #ffffff38, 0 3px 6px #002e221a;
+}
+@media (hover: hover) and (pointer: fine) {
+  .btn--primary:enabled:hover {
+    box-shadow: inset 0 0 0 2px var(--kh-ocker);
+  }
 }
 .btn--primary:active:not(:disabled) {
   background: var(--kh-gruen-tief);
@@ -190,7 +238,7 @@ img {
   margin-top: auto;
   padding: var(--kh-3) var(--kh-4) calc(var(--kh-3) + env(safe-area-inset-bottom));
   background: var(--kh-creme);
-  border-top: var(--kh-rahmen) solid var(--kh-waldgruen);
+  border-top: 1px solid var(--kh-linie-leise);
 }
 .dock--stack {
   display: grid;
@@ -247,7 +295,9 @@ img {
 .tally {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  border-block: var(--kh-rahmen) solid var(--kh-waldgruen);
+  border: 1px solid var(--kh-linie-leise);
+  border-radius: var(--kh-radius);
+  background: var(--kh-etikett);
 }
 .tally > span {
   display: flex;
@@ -258,7 +308,7 @@ img {
   color: var(--kh-waldgruen);
 }
 .tally > span + span {
-  border-left: var(--kh-feld) solid var(--kh-waldgruen);
+  border-left: 1px solid var(--kh-linie-leise);
 }
 .tally__n {
   font-family: var(--kh-display);
@@ -324,8 +374,8 @@ img {
 }
 .tile__action {
   padding: var(--kh-2) var(--kh-3);
-  background: var(--kh-ocker);
-  border-top: var(--kh-feld) solid var(--kh-waldgruen);
+  background: var(--kh-ocker-hell);
+  border-top: 1px solid var(--kh-linie-leise);
   font-weight: 700;
   font-size: 0.9375rem;
   color: var(--kh-dunkelgruen);
@@ -341,7 +391,6 @@ img {
 .tile--done .tile__num {
   font-size: clamp(2.75rem, 14vw, 4.5rem);
   color: var(--kh-text-leise);
-  opacity: 0.55;
 }
 .tile--done .tile__name {
   color: var(--kh-text-leise);
@@ -489,6 +538,7 @@ img {
   font-size: 2.75rem;
   line-height: 1;
   padding-top: 4px;
+  border-radius: 10px;
 }
 .steps h2 {
   font-family: var(--kh-display);
@@ -679,9 +729,45 @@ img {
   align-items: center;
   gap: var(--kh-2);
   padding-top: var(--kh-4);
-  border-top: var(--kh-feld) solid var(--kh-waldgruen);
+  border-top: 1px solid var(--kh-linie-leise);
   font-size: 0.875rem;
   color: var(--kh-text-leise);
+}
+
+/* Glas nur bei der überlagernden Leiste, niemals hinter einem Versandcode. */
+@media (prefers-contrast: no-preference) and (not (prefers-reduced-transparency: reduce)) {
+  @supports (backdrop-filter: blur(1px)) {
+    .list > .dock {
+      background: #fcf3e5f0;
+      backdrop-filter: blur(16px);
+    }
+  }
+}
+
+@media (prefers-contrast: more) {
+  .list > .topbar, .btn--primary { background-image: none; }
+  .tile--done { border-color: var(--kh-text-leise); }
+}
+
+@media (forced-colors: active) {
+  .btn--primary, .btn--secondary { border-color: ButtonText; }
+  .tile, .label, .tally { border-color: CanvasText; }
+  .stamp { background: Canvas; }
+}
+
+@media (min-width: 600px) {
+  body {
+    background: radial-gradient(ellipse at 12% 0%, #fcf3e5, transparent 65%),
+      linear-gradient(140deg, #e9e9df, #c2d4ca);
+  }
+  .list, .info, .newnum {
+    min-height: calc(100dvh - 40px);
+    margin-block: 20px;
+    background: var(--kh-creme);
+    border-radius: 26px;
+    overflow: clip;
+    box-shadow: 0 26px 56px -20px #002e2240, 0 3px 8px #002e2212;
+  }
 }
 
 @media (min-width: 480px) {
