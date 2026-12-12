@@ -43,10 +43,10 @@ Kürzer als vergleichbare Apps: Teilen statt Foto und Zuschneiden, eine Nummer s
 
 ## Brand Commitments
 
-Projekt der Dachmarke „Kleiner Handgriff“ (Kleine Werkzeuge für den Alltag).
+Projekt der Dachmarke „TOM10“ (Kleine Werkzeuge für den Alltag).
 
 - Bildmarke: zwei gegenüberliegende Winkel in Waldgrün rahmen ein ockerfarbenes Quadrat. Proportionen beibehalten, Freiraum lassen, ruhiger Hintergrund.
-- Projektseiten: Projektname und Nutzen vorn, darunter „Ein Projekt von Kleiner Handgriff“ mit Bildmarke.
+- Projektseiten: Projektname und Nutzen vorn, darunter „Ein Projekt von TOM10“ mit Bildmarke.
 - Farben: Waldgrün `#23473D` (Überschriften, Links, Schaltflächen), Creme `#F7F1E5` (Grundfläche), Ocker `#C79B46` (Flächen, Markierungen, Akzente), Dunkles Grün `#262C28` (Fließtext, Bedienelemente). Kleine Texte dunkelgrün auf Creme oder Weiß.
 - Schriften: Bricolage Grotesque 700–800 für Wortmarke und große Titel; Atkinson Hyperlegible Next 400–700 für Text und Bedienung.
 - Ruhige Flächen, klare Kanten, großzügige Abstände. Bildmotiv: dieselbe Zahl auf Karton und Handy.
@@ -54,7 +54,7 @@ Projekt der Dachmarke „Kleiner Handgriff“ (Kleine Werkzeuge für den Alltag)
 
 ## Evidence on Hand
 
-- Logo als PNG aus Notion (transparent), als SVG nachgezeichnet unter `packages/brand`.
+- Eigenes Versandetikett mit QR-Ecken; SVG und App-Icons werden aus `packages/brand/mark.js` erzeugt.
 - Keine Nutzerzahlen, keine Zitate, keine Testimonials, keine Store-Bewertungen. Nichts davon erfinden.
 - Belegter Prototyp: Teilen-Menü und Nummernanzeige auf einem Android-Gerät bestätigt; Scan am echten Schalter noch offen.
 

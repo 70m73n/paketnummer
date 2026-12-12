@@ -1,25 +1,17 @@
 // Erzeugt die PNG-Icons der App aus der Bildmarke (ohne Zusatzpakete).
 // Aufruf: npm run icons
 import { deflateSync } from 'node:zlib';
-import { writeFileSync, mkdirSync } from 'node:fs';
+import { writeFileSync, mkdirSync, copyFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { BRAND, markColourAt, markSvg } from '../packages/brand/mark.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const out = join(root, 'apps', 'app', 'public', 'icons');
 mkdirSync(out, { recursive: true });
 
 const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
-const CREME = hex('#FCF3E5');
-const GRUEN = hex('#002E22');
-const OCKER = hex('#F8A512');
-
-// Bildmarke im 1024er-Raster, als Rechtecke.
-const SHAPES = [
-  { c: CREME, r: [[134, 128, 509, 237], [134, 237, 248, 520]] },
-  { c: OCKER, r: [[329, 347, 680, 704]] },
-  { c: CREME, r: [[766, 520, 885, 790], [509, 790, 885, 900]] },
-];
+const colours = Object.fromEntries(Object.values(BRAND).map(h => [h, hex(h)]));
 
 function crcTable() {
   const t = new Uint32Array(256);
@@ -59,10 +51,7 @@ function render(size, inset) {
         for (let sx = 0; sx < SS; sx++) {
           const gx = (x + (sx + 0.5) / SS - off) / scale;
           const gy = (y + (sy + 0.5) / SS - off) / scale;
-          let col = GRUEN;
-          for (const s of SHAPES) {
-            if (s.r.some(([x0, y0, x1, y1]) => gx >= x0 && gx < x1 && gy >= y0 && gy < y1)) col = s.c;
-          }
+          const col = colours[markColourAt(gx, gy)];
           acc = acc.map((v, i) => v + col[i]);
         }
       }
@@ -96,3 +85,9 @@ for (const [name, size, inset] of files) {
   writeFileSync(join(out, name), render(size, inset));
   console.log('geschrieben:', join('apps/app/public/icons', name));
 }
+
+const logo = markSvg();
+for (const path of ['packages/brand/logo.svg','apps/app/public/favicon.svg','apps/landing/public/favicon.svg']) {
+  writeFileSync(join(root,path), logo);
+}
+copyFileSync(join(out,'apple-touch-icon.png'),join(root,'apps','landing','public','apple-touch-icon.png'));

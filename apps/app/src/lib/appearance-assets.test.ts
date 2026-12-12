@@ -12,6 +12,9 @@ describe('TOM10-Icons der Paketnummer-App', () => {
     expect(manifest.share_target.action).toBe('/teilen');
     const favicon = readFileSync(new URL('favicon.svg', assets), 'utf8');
     for (const colour of ['#002E22', '#FCF3E5', '#F8A512']) expect(favicon).toContain(colour);
+    expect(favicon).toContain('aria-label="Paketnummer"');
+    expect(favicon).toBe(readFileSync(new URL('../../../landing/public/favicon.svg', import.meta.url), 'utf8'));
+    expect(favicon).toBe(readFileSync(new URL('../../../../packages/brand/logo.svg', import.meta.url), 'utf8'));
 
     for (const { src, sizes } of [...manifest.icons, { src: '/icons/apple-touch-icon.png', sizes: '180x180' }]) {
       const png = readFileSync(new URL(src.slice(1), assets));
@@ -21,8 +24,15 @@ describe('TOM10-Icons der Paketnummer-App', () => {
       expect(png.toString('ascii', 37, 41)).toBe('IDAT');
       const pixels = inflateSync(png.subarray(41, 41 + png.readUInt32BE(33)));
       expect([...pixels.subarray(1, 5)]).toEqual([0, 46, 34, 255]);
-      const centre = Math.floor(size / 2) * (size * 4 + 1) + 1 + Math.floor(size / 2) * 4;
-      expect([...pixels.subarray(centre, centre + 4)]).toEqual([248, 165, 18, 255]);
+      const inset = src.includes('maskable') ? 0.16 : src.includes('apple') ? 0.1 : 0.06;
+      const pixel = (x: number,y: number) => {
+        const pos = (i: number) => Math.floor(size * (inset + (1 - 2*inset) * i/1024));
+        const start = pos(y) * (size * 4 + 1) + 1 + pos(x) * 4;
+        return [...pixels.subarray(start, start + 4)];
+      };
+      expect(pixel(500,500)).toEqual([252,243,229,255]);
+      expect(pixel(708,720)).toEqual([248,165,18,255]);
+      expect(pixel(280,350)).toEqual([0,46,34,255]);
     }
   });
 });

@@ -1,22 +1,9 @@
 // Kleine wiederverwendbare Teile: Bildmarke, Symbole, Stempel, Strichcode.
 import type { ComponentChildren, JSX } from 'preact';
+import mark from '@paketnummer/brand/logo.svg?url';
 
 export function Mark({ size = 28, title }: { size?: number; title?: string }) {
-  return (
-    <svg
-      viewBox="0 0 1024 1024"
-      width={size}
-      height={size}
-      role={title ? 'img' : undefined}
-      aria-hidden={title ? undefined : true}
-      aria-label={title}
-      class="mark"
-    >
-      <path fill="var(--kh-waldgruen)" d="M134 128H509V237H248V520H134Z" />
-      <rect fill="var(--kh-ocker)" x="329" y="347" width="351" height="357" />
-      <path fill="var(--kh-waldgruen)" d="M766 520H885V900H509V790H766Z" />
-    </svg>
-  );
+  return <img src={mark} width={size} height={size} alt={title ?? ''} class="mark" />;
 }
 
 type IconName = 'teilen' | 'bild' | 'haken' | 'zurueck' | 'info' | 'schliessen' | 'rueckgaengig' | 'stift';

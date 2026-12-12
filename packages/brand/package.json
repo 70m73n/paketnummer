@@ -2,7 +2,7 @@
   "name": "@paketnummer/brand",
   "version": "0.1.0",
   "private": true,
-  "description": "Gemeinsame Markenbausteine von Kleiner Handgriff: Farben, Schriften, Bildmarke.",
+  "description": "Gemeinsame Gestaltungsbausteine von Paketnummer: Farben, Schriften, Bildmarke.",
   "license": "MIT",
   "type": "module",
   "exports": {

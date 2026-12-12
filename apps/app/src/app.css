@@ -113,9 +113,6 @@ img {
 .list > .topbar :is(.wordmark, .iconbtn) {
   color: inherit;
 }
-.list > .topbar .mark path {
-  fill: currentColor;
-}
 .list > .topbar .iconbtn:active {
   background: #104737;
 }
