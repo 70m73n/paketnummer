@@ -10,15 +10,15 @@ const out = join(root, 'apps', 'app', 'public', 'icons');
 mkdirSync(out, { recursive: true });
 
 const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
-const CREME = hex('#F7F1E5');
-const GRUEN = hex('#23473D');
-const OCKER = hex('#C79B46');
+const CREME = hex('#FCF3E5');
+const GRUEN = hex('#002E22');
+const OCKER = hex('#F8A512');
 
 // Bildmarke im 1024er-Raster, als Rechtecke.
 const SHAPES = [
-  { c: GRUEN, r: [[134, 128, 509, 237], [134, 237, 248, 520]] },
+  { c: CREME, r: [[134, 128, 509, 237], [134, 237, 248, 520]] },
   { c: OCKER, r: [[329, 347, 680, 704]] },
-  { c: GRUEN, r: [[766, 520, 885, 790], [509, 790, 885, 900]] },
+  { c: CREME, r: [[766, 520, 885, 790], [509, 790, 885, 900]] },
 ];
 
 function crcTable() {
@@ -59,7 +59,7 @@ function render(size, inset) {
         for (let sx = 0; sx < SS; sx++) {
           const gx = (x + (sx + 0.5) / SS - off) / scale;
           const gy = (y + (sy + 0.5) / SS - off) / scale;
-          let col = CREME;
+          let col = GRUEN;
           for (const s of SHAPES) {
             if (s.r.some(([x0, y0, x1, y1]) => gx >= x0 && gx < x1 && gy >= y0 && gy < y1)) col = s.c;
           }
