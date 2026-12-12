@@ -1,5 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="img" aria-label="Kleiner Handgriff">
-  <path fill="#23473D" d="M134 128H509V237H248V520H134Z"/>
-  <rect fill="#C79B46" x="329" y="347" width="351" height="357"/>
-  <path fill="#23473D" d="M766 520H885V900H509V790H766Z"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="img" aria-label="Paketnummer">
+  <rect x="0" y="0" width="1024" height="1024" rx="170" fill="#002E22"/>
+  <path fill="#FCF3E5" d="M258 230H690L834 358V760A68 68 0 0 1 766 828H258A68 68 0 0 1 190 760V298A68 68 0 0 1 258 230Z"/>
+  <rect x="264" y="316" width="196" height="196" rx="12" fill="#002E22"/>
+  <rect x="310" y="362" width="104" height="104" rx="0" fill="#FCF3E5"/>
+  <rect x="538" y="316" width="196" height="196" rx="12" fill="#002E22"/>
+  <rect x="584" y="362" width="104" height="104" rx="0" fill="#FCF3E5"/>
+  <rect x="264" y="568" width="196" height="196" rx="12" fill="#002E22"/>
+  <rect x="310" y="614" width="104" height="104" rx="0" fill="#FCF3E5"/>
+  <rect x="690" y="698" width="64" height="64" rx="6" fill="#F8A512"/>
+  <path fill="#F8A512" d="M690 230L834 358H738A48 48 0 0 1 690 310Z"/>
 </svg>

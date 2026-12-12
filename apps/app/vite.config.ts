@@ -18,7 +18,9 @@ function serviceWorker(): Plugin {
         'icons/maskable-512.png', 'icons/apple-touch-icon.png',
       ];
       const precache = ['/', '/index.html', ...[...files, ...publicFiles].map((f) => '/' + f)];
-      const version = createHash('sha256').update(precache.join('|')).digest('hex').slice(0, 10);
+      const fingerprint = createHash('sha256').update(precache.join('|'));
+      for (const file of publicFiles) fingerprint.update(readFileSync(new URL('./public/' + file, import.meta.url)));
+      const version = fingerprint.digest('hex').slice(0, 10);
       const source = readFileSync(template, 'utf8')
         .replaceAll('__PRECACHE__', JSON.stringify([...new Set(precache)]))
         .replaceAll('__VERSION__', version);

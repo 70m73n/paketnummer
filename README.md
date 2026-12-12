@@ -4,7 +4,7 @@
 
 Wer mehrere Pakete auf einmal abgibt, sucht im Paketshop oft den richtigen QR-Code in der Galerie. Paketnummer gibt jedem geteilten Versand-QR-Code sofort eine kurze Nummer. Die schreibst du auf genau diesen Karton. Bei der Abgabe tippst du die Nummer an, zeigst den Code und hakst das Paket selbst ab.
 
-Kostenlos, Open Source (MIT), ohne Konto. Ein Projekt von [Kleiner Handgriff](#kleiner-handgriff).
+Kostenlos, Open Source (MIT), ohne Konto. Ein Projekt von [TOM10](#tom10).
 
 ## So geht’s
 
@@ -37,7 +37,7 @@ apps/
   landing/   Astro, statische Projektseite mit Datenschutzseite
   app/       Vite + Preact, installierbare Web-App mit Teilen-Ziel
 packages/
-  brand/     Farben, Schriften und Bildmarke von Kleiner Handgriff
+  brand/     Farben, Schriften und Bildmarke von Paketnummer
 scripts/
   make-icons.mjs   erzeugt die App-Icons aus der Bildmarke
 ```
@@ -68,7 +68,7 @@ Zwei Vercel-Projekte aus diesem Repository:
 
 Installations- und Build-Befehle stehen in der jeweiligen `vercel.json`.
 
-## Kleiner Handgriff
+## TOM10
 
 Kleine Werkzeuge für den Alltag. Jedes Werkzeug macht einen wiederkehrenden Handgriff leichter und fügt sich in den bestehenden Ablauf ein.
 

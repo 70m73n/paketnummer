@@ -2,7 +2,6 @@
 import '@paketnummer/brand/fonts.css';
 import '@paketnummer/brand/tokens.css';
 import '../styles/landing.css';
-import Mark from '../components/Mark.astro';
 import { REPO_URL } from '../config';
 
 interface Props {
@@ -21,7 +20,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    <meta name="theme-color" content="#23473D" />
+    <meta name="theme-color" content="#002E22" />
     <meta name="referrer" content="no-referrer" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -36,10 +35,9 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <footer class="footer">
       <div class="wrap footer__inner">
         <div class="footer__brand">
-          <Mark size={40} />
           <div>
-            <p class="footer__name">Kleiner Handgriff</p>
-            <p class="footer__claim">Kleine Werkzeuge für den Alltag.</p>
+            <p class="footer__name">TOM10</p>
+            <p class="footer__claim">Kleine digitale Werkzeuge für den Alltag.</p>
           </div>
         </div>
         <nav class="footer__nav" aria-label="Weitere Seiten">

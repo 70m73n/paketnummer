@@ -804,10 +804,6 @@ a:hover {
 /* ---------- Dachmarke ---------- */
 
 .umbrella {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  gap: var(--kh-5);
-  align-items: start;
   padding-block: var(--kh-6) var(--kh-8);
   border-top: var(--kh-feld) solid var(--kh-waldgruen);
 }
@@ -840,9 +836,6 @@ a:hover {
   display: flex;
   align-items: center;
   gap: var(--kh-3);
-}
-.footer__brand .mark path {
-  fill: var(--kh-creme);
 }
 .footer__name {
   font-family: var(--kh-display);
@@ -1016,4 +1009,12 @@ a:hover {
 
 .nowrap {
   white-space: nowrap;
+}
+
+@media (max-width: 360px) {
+  .sheet { padding-inline: var(--kh-2); }
+  .sheet__apps { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--kh-1); }
+  .sheet__app { font-size: .6875rem; overflow-wrap: anywhere; }
+  .sheet__icon { width: 36px; height: 36px; }
+  .tag__stamp { font-size: .63rem; }
 }

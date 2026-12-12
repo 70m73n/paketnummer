@@ -17,7 +17,7 @@ OWN-WORLD: Creme-Grund, Etikettenfläche in Weiß mit 3-px-Rahmen und Feldlinien
 
 STORY: Erst: Das ist mein Problem am Schalter. Dann: Teilen, Nummer schreiben, antippen, drei Handgriffe. Dann: Die Codes bleiben auf meinem Handy, prüfbar. Handlung: App öffnen.
 
-FIRST VIEWPORT: Ein großes Etikett füllt die Breite. Links Feld „Paketnummer“ mit Titel und Satz, darunter „App öffnen“ (Waldgrün, voll) und „Code ansehen“. Rechts Feld „Nr.“ mit einer riesigen 3, darunter Karton (Ocker) mit handbeschrifteter 3 und Handy mit derselben 3, verbunden durch eine gestrichelte Bezugslinie. Kopfzeile des Etiketts: Bildmarke, „Ein Projekt von Kleiner Handgriff“.
+FIRST VIEWPORT: Ein großes Etikett füllt die Breite. Links Feld „Paketnummer“ mit Titel und Satz, darunter „App öffnen“ (Waldgrün, voll) und „Code ansehen“. Rechts Feld „Nr.“ mit einer riesigen 3, darunter Karton (Ocker) mit handbeschrifteter 3 und Handy mit derselben 3, verbunden durch eine gestrichelte Bezugslinie. Kopfzeile des Etiketts: Bildmarke, „Ein Projekt von TOM10“.
 
 FORM: Versandetikett, Platz 4 meiner Liste, Seed-Key 87c09f71. Hebungen: Bezugslinie Karton–Handy (Patentzeichnung); Beispieltour als Reihe gleicher Etiketten (VU-Meter); ein Handgriff pro voller Zeile mit Schrittziffer am Rand (Schmiede); Abhaken als ein deutlicher Stempel (Ebru). Signatur-Interaktion: die Abgabe-Reihe, in der man fünf Etiketten antippt und jedes bekommt den Stempel „Abgegeben“.
 

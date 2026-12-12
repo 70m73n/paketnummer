@@ -1,7 +1,7 @@
 {
   "name": "paketnummer",
   "private": true,
-  "description": "Versand-QR-Codes Kartons zuordnen. Kostenlos, Open Source, ohne Konto. Ein Projekt von Kleiner Handgriff.",
+  "description": "Versand-QR-Codes Kartons zuordnen. Kostenlos, Open Source, ohne Konto. Ein Projekt von TOM10.",
   "license": "MIT",
   "workspaces": [
     "apps/*",
