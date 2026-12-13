@@ -723,3 +723,6 @@ img {
 .transfer p { overflow-wrap: anywhere; }
 .transfer p + .btn { margin-top: var(--kh-4); }
 .transfer .btn + p { margin-top: var(--kh-2); }
+
+.transfer-link { margin: var(--kh-4) 0; padding-bottom: var(--kh-4); border-bottom: 1px solid var(--kh-linie-leise); }
+.transfer-link__value { width: 100%; margin-top: var(--kh-3); padding: var(--kh-2); font: inherit; }

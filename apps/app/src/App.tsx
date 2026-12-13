@@ -6,13 +6,14 @@ import { NewScreen } from './ui/NewScreen';
 import { ShowScreen } from './ui/ShowScreen';
 import { InfoScreen } from './ui/InfoScreen';
 import { TransferScreen } from './ui/TransferScreen';
+import { parseTourFragment, type TourLink } from './lib/link-crypto';
 
 export type View =
   | { name: 'liste' }
   | { name: 'neu'; items: Taken[]; index: number }
   | { name: 'zeigen'; id: string }
   | { name: 'info' }
-  | { name: 'transfer'; mode: 'senden' | 'empfangen'; file?: File };
+  | { name: 'transfer'; mode: 'senden' | 'empfangen'; file?: File; link?: TourLink };
 
 const SHARE_MESSAGES: Record<string, string> = {
   leer: 'Beim Teilen kam kein Bild an. Versuch es noch einmal oder wähl das Bild aus der Galerie.',
@@ -41,6 +42,25 @@ export function App() {
     },
     [store],
   );
+
+  // Auch eine bereits offene App muss einen neuen Link in demselben Tab erkennen.
+  useEffect(() => {
+    if (!store.ready) return;
+    const receiveLink = () => {
+      if (!location.hash.startsWith('#tour=')) return;
+      const link = parseTourFragment(location.hash);
+      // Das Fragment wird nie an den Server geschickt und bleibt nach dem Lesen nicht in der Adresszeile.
+      history.replaceState(null, '', '/');
+      if (!link) setNotice('Der Tourlink ist unvollständig. Lass dir den vollständigen Link erneut schicken.');
+      else {
+        if (store.kind === 'beispiel') void store.leaveDemo();
+        setView({ name: 'transfer', mode: 'empfangen', link });
+      }
+    };
+    receiveLink();
+    window.addEventListener('hashchange', receiveLink);
+    return () => window.removeEventListener('hashchange', receiveLink);
+  }, [store.ready, store.kind]);
 
   // Geteilte Bilder aus dem Service Worker übernehmen.
   useEffect(() => {
@@ -100,7 +120,7 @@ export function App() {
     case 'zeigen':
       return <ShowScreen store={store} id={view.id} onBack={goList} />;
     case 'transfer':
-      return <TransferScreen store={store} mode={view.mode} initialFile={view.file} onBack={goList} />;
+      return <TransferScreen store={store} mode={view.mode} initialFile={view.file} initialLink={view.link} onBack={goList} />;
     case 'info':
       return <InfoScreen store={store} onBack={goList} onDemo={async () => { await store.startDemo(); goList(); }} />;
     default:

@@ -2,6 +2,7 @@ import type { Store } from '../lib/store';
 import { Icon } from './parts';
 import { isAndroid, useInstall } from './install';
 
+const LINK_ENABLED = import.meta.env.VITE_TOUR_LINK === '1';
 const LANDING = import.meta.env.VITE_LANDING_URL ?? 'https://paketnummer.vercel.app';
 const REPO = import.meta.env.VITE_REPO_URL ?? 'https://github.com/70m73n/paketnummer';
 
@@ -78,6 +79,10 @@ export function InfoScreen({ store, onBack, onDemo }: Props) {
             Wenn du eine Tourdatei teilst, gibst du die offenen Codes an den gewählten Dienst und Empfänger weiter.
             Beim Abschließen löscht die App nur ihre eigenen Bilder, nicht die verschickte Datei.
           </p>
+          {LINK_ENABLED && <p>
+            Beim Tourlink werden die Codes vor dem Upload in deinem Browser verschlüsselt. Der Link enthält den Schlüssel;
+            wer ihn bekommt, kann die Tour öffnen. In dieser Testvorschau werden Touren höchstens 24 Stunden gespeichert.
+          </p>}
           <p>
             <a href={`${LANDING}/datenschutz`} rel="noreferrer">
               Datenschutz ausführlich
