@@ -1,18 +1,18 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import type { Store } from '../lib/store';
 import { openParcels } from '../lib/tour';
-import { readTransfer, type TransferItem } from '../lib/transfer';
+import { readTransfer, TRANSFER_ACCEPT, type TransferItem } from '../lib/transfer';
 import { Icon } from './parts';
 
-type Props = { mode: 'senden' | 'empfangen'; store: Store; onBack: () => void };
+type Props = { mode: 'senden' | 'empfangen'; store: Store; initialFile?: File; onBack: () => void };
 const message = (e: unknown, fallback: string) => e instanceof Error ? e.message : fallback;
 
-export function TransferScreen({ mode, store, onBack }: Props) {
+export function TransferScreen({ mode, store, initialFile, onBack }: Props) {
   const [file, setFile] = useState<File | null>(null);
   const [items, setItems] = useState<TransferItem[]>([]);
   const [error, setError] = useState('');
   const [status, setStatus] = useState('');
-  const [busy, setBusy] = useState(false);
+  const [busy, setBusy] = useState(!!initialFile);
   const [shareUnavailable, setShareUnavailable] = useState(false);
   const pending = useRef(false);
   const picker = useRef<HTMLInputElement>(null);
@@ -65,11 +65,8 @@ export function TransferScreen({ mode, store, onBack }: Props) {
     setStatus('Die Datei liegt nach dem Download unter „Downloads“.');
   };
 
-  const pick = async (e: Event) => {
-    const input = e.currentTarget as HTMLInputElement;
-    const selected = input.files?.[0];
-    input.value = '';
-    if (!selected || pending.current) return;
+  const loadFile = async (selected: File) => {
+    if (pending.current) return;
     pending.current = true;
     setError('');
     setItems([]);
@@ -82,6 +79,17 @@ export function TransferScreen({ mode, store, onBack }: Props) {
       pending.current = false;
       setBusy(false);
     }
+  };
+
+  useEffect(() => {
+    if (initialFile && !sending) void loadFile(initialFile);
+  }, [initialFile, sending]);
+
+  const pick = (e: Event) => {
+    const input = e.currentTarget as HTMLInputElement;
+    const file = input.files?.[0];
+    input.value = '';
+    if (file) void loadFile(file);
   };
 
   const receive = async () => {
@@ -131,7 +139,7 @@ export function TransferScreen({ mode, store, onBack }: Props) {
           </section>
         ) : (
           <section class="prose transfer">
-            <input ref={picker} type="file" accept=".txt,text/plain,.json,application/json" hidden onChange={pick} />
+            <input ref={picker} type="file" accept={TRANSFER_ACCEPT} hidden onChange={pick} />
             {items.length ? (
               <>
                 <h2>{items.length === 1 ? '1 Paket übernehmen?' : `${items.length} Pakete übernehmen?`}</h2>

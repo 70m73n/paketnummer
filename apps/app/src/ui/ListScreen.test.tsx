@@ -33,8 +33,15 @@ afterEach(() => render(null, host));
 describe('Paketnummer startet als Werkzeug', () => {
   it('zeigt auf der leeren Arbeitsfläche genau eine Hauptaktion und keine Anleitung', () => {
     const { onInfo, onTake, onTransfer } = list();
+    const tourInput = host.querySelector('#tourdatei') as HTMLInputElement;
+    const tourPicker = vi.spyOn(tourInput, 'click');
     buttons('Tour übernehmen')[0]?.click();
-    expect(onTransfer).toHaveBeenCalledWith('empfangen');
+    expect(tourPicker).toHaveBeenCalledOnce();
+    expect(onTransfer).not.toHaveBeenCalled();
+    const tourFile = new File(['fiktiv'], 'paketnummer-tour.txt', { type: 'text/plain' });
+    Object.defineProperty(tourInput, 'files', { value: [tourFile], configurable: true });
+    tourInput.dispatchEvent(new Event('change'));
+    expect(onTransfer).toHaveBeenCalledWith('empfangen', tourFile);
     expect(buttons('Tour teilen')).toHaveLength(0);
     expect(host.querySelector('main')?.textContent).toContain('Noch keine Pakete');
     expect(host.querySelector('main .btn--primary')).toBe(buttons('Bild auswählen')[0]);

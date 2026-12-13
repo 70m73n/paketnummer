@@ -4,6 +4,17 @@ import { describe, expect, it } from 'vitest';
 
 const assets = new URL('../../public/', import.meta.url);
 
+describe('Versanddaten im Android-Teilen-Menü', () => {
+  it('bewirbt Tourdateien nicht als POST-Ziel', () => {
+    const manifest = JSON.parse(readFileSync(new URL('manifest.webmanifest', assets), 'utf8'));
+    const target = manifest.share_target;
+    expect(Object.keys(target.params)).toEqual(['files']);
+    expect(target.params.files).toHaveLength(1);
+    expect(target.params.files[0].name).toBe('code');
+    expect(target.params.files[0].accept).toEqual(['image/png', 'image/jpeg', 'image/webp', 'image/*']);
+  });
+});
+
 describe('TOM10-Icons der Paketnummer-App', () => {
   it('hält Manifest, Browserzeichen, Launcher- und Apple-Icons zusammen', () => {
     const manifest = JSON.parse(readFileSync(new URL('manifest.webmanifest', assets), 'utf8'));

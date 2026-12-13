@@ -45,3 +45,37 @@ it('lässt nach absichtlichem Abbrechen das Teilen verfügbar', async () => {
   expect(button('Datei teilen')).toBeDefined();
   expect(host.querySelector('[role=alert]')).toBeNull();
 });
+
+it('zeigt eine direkt gewählte Tourdatei zur Kontrolle und speichert erst nach Bestätigung', async () => {
+  const name = 'paketnummer-tour.txt';
+  const picture = 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aF8sAAAAASUVORK5CYII=';
+  const input = {
+    name,
+    type: 'text/plain',
+    size: 200,
+    text: async () => JSON.stringify({
+      format: 'paketnummer-tour', version: 1, items: [{ number: 7, type: 'image/png', data: picture }],
+    }),
+  } as File;
+  const importTour = vi.fn(async () => {});
+  const back = vi.fn();
+  await act(async () => {
+    render(<TransferScreen mode="empfangen" initialFile={input} store={{ ...store, importTour }} onBack={back} />, host);
+  });
+  await vi.waitFor(() => expect(host.textContent).toContain('Paketnummern: 7'));
+  expect(importTour).not.toHaveBeenCalled();
+  await act(async () => button('Pakete übernehmen')?.click());
+  expect(importTour).toHaveBeenCalledExactlyOnceWith([{ number: 7, blob: expect.any(Blob) }]);
+  expect(back).toHaveBeenCalledOnce();
+});
+
+it('bietet nach einer ungültigen direkt gewählten Datei eine neue Auswahl an', async () => {
+  const input = { name: 'anderer-text.txt', size: 7, text: async () => 'fiktiv' } as File;
+  const importTour = vi.fn();
+  await act(async () => {
+    render(<TransferScreen mode="empfangen" initialFile={input} store={{ ...store, importTour }} onBack={vi.fn()} />, host);
+  });
+  await vi.waitFor(() => expect(host.querySelector('[role=alert]')?.textContent).toContain('keine gültige Paketnummer-Tourdatei'));
+  expect(button('Tourdatei auswählen')).toBeDefined();
+  expect(importTour).not.toHaveBeenCalled();
+});

@@ -20,6 +20,10 @@ Bei offenen Paketen **Tour teilen** wählen. Verschick die Datei über das Handy
 
 Die Datei enthält die Bilder der offenen Versandcodes und deren Nummern, ohne Passwort. Nur an vertraute Personen senden. Die App lädt die Tour nicht hoch. Der selbst gewählte Nachrichtendienst kann die Datei verarbeiten und speichern. „Tour abschließen“ löscht keine verschickten Dateien.
 
+### Warum der Import in der App startet
+
+Auf Android kann eine installierte Web-App eine Datei im Teilen-Menü entgegennehmen, aber Chrome transportiert sie als POST. Wenn der lokale Service Worker nicht bereit ist, kann Chrome die Datei an den Hosting-Anbieter schicken (siehe [Chromium-Implementierung](https://chromium.googlesource.com/chromium/src/+/main/chrome/browser/android/webapk/webapk_post_share_target_navigator.h)). Deshalb ist die Tourdatei nicht als Android-Teilen-Ziel registriert. Der Import über die Dateiauswahl bleibt im Browser. Keine Klartext-Tourdateien in einem POST-basierten Share Target freigeben, bevor der Fehlerpfad abgesichert ist.
+
 ## Was mit deinen Daten passiert
 
 Versand-QR-Codes können persönliche Angaben enthalten:

@@ -6,6 +6,7 @@ const MAX_TRANSFER_BYTES = 12 * 1024 * 1024;
 export const MAX_FILE_BYTES = 17 * 1024 * 1024;
 // Android Web Share accepts .txt/text/plain but rejects .json/application/json.
 export const TRANSFER_NAME = 'paketnummer-tour.txt';
+export const TRANSFER_ACCEPT = '.txt,text/plain,.json,application/json';
 
 const FORMATS = ['image/png', 'image/jpeg', 'image/webp'] as const;
 type ImageType = typeof FORMATS[number];
