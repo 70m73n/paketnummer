@@ -1,5 +1,6 @@
 import { useRef, useState } from 'preact/hooks';
 import type { Store } from '../lib/store';
+import { TRANSFER_ACCEPT } from '../lib/transfer';
 import { deliveredParcels, openParcels } from '../lib/tour';
 import { Icon, Mark, Stamp } from './parts';
 
@@ -11,15 +12,17 @@ interface Props {
   onTake: (blobs: Blob[]) => void;
   onShow: (id: string) => void;
   onInfo: () => void;
+  onTransfer: (mode: 'senden' | 'empfangen', file?: File) => void;
 }
 
-export function ListScreen({ store, busy, notice, onDismissNotice, onTake, onShow, onInfo }: Props) {
+export function ListScreen({ store, busy, notice, onDismissNotice, onTake, onShow, onInfo, onTransfer }: Props) {
   const tour = store.tour!;
   const open = openParcels(tour);
   const done = deliveredParcels(tour);
   const empty = open.length === 0 && done.length === 0;
   const allDone = open.length === 0 && done.length > 0;
   const fileRef = useRef<HTMLInputElement>(null);
+  const tourFileRef = useRef<HTMLInputElement>(null);
   const [undoId, setUndoId] = useState<string | null>(null);
   const [confirmFinish, setConfirmFinish] = useState(false);
   const demo = store.kind === 'beispiel';
@@ -29,6 +32,13 @@ export function ListScreen({ store, busy, notice, onDismissNotice, onTake, onSho
     const files = Array.from(input.files ?? []).filter((f) => f.type.startsWith('image/'));
     input.value = '';
     onTake(files);
+  };
+
+  const pickTour = (e: Event) => {
+    const input = e.currentTarget as HTMLInputElement;
+    const file = input.files?.[0];
+    input.value = '';
+    if (file) onTransfer('empfangen', file);
   };
 
   const selectImage = (
@@ -85,6 +95,14 @@ export function ListScreen({ store, busy, notice, onDismissNotice, onTake, onSho
             <h2 id="h-empty">Noch keine Pakete</h2>
             <p>Wähl ein Bild mit einem Versandcode aus.</p>
             {selectImage}
+            {!demo && (
+              <>
+                <input ref={tourFileRef} type="file" id="tourdatei" accept={TRANSFER_ACCEPT} hidden onChange={pickTour} />
+                <button type="button" class="linkbtn tour-action" disabled={busy} onClick={() => tourFileRef.current?.click()}>
+                  Tour übernehmen
+                </button>
+              </>
+            )}
           </section>
         ) : (
           <>
@@ -118,6 +136,9 @@ export function ListScreen({ store, busy, notice, onDismissNotice, onTake, onSho
                     </li>
                   ))}
                 </ul>
+                {!demo && <button type="button" class="btn btn--ghost tour-action" disabled={busy} onClick={() => onTransfer('senden')}>
+                  Tour teilen
+                </button>}
               </section>
             )}
 

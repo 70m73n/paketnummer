@@ -14,14 +14,15 @@ function makeStore(tour: Tour = emptyTour('echt')): Store {
     deliver: vi.fn(async () => {}), undo: vi.fn(async () => {}),
     discard: vi.fn(async () => {}), finishTour: vi.fn(async () => {}),
     startDemo: vi.fn(async () => {}), leaveDemo: vi.fn(async () => {}),
+    exportTour: vi.fn(async () => new File([], 'tour.json')), importTour: vi.fn(async () => {}),
     hasActive: vi.fn(() => false),
   };
 }
 function list(store = makeStore(), onShow = vi.fn()) {
-  const onInfo = vi.fn(), onTake = vi.fn();
+  const onInfo = vi.fn(), onTake = vi.fn(), onTransfer = vi.fn();
   render(<ListScreen store={store} busy={false} notice={null}
-    onDismissNotice={vi.fn()} onTake={onTake} onShow={onShow} onInfo={onInfo} />, host);
-  return { onInfo, onTake };
+    onDismissNotice={vi.fn()} onTake={onTake} onShow={onShow} onInfo={onInfo} onTransfer={onTransfer} />, host);
+  return { onInfo, onTake, onTransfer };
 }
 function buttons(label: string) {
   return [...host.querySelectorAll('button')].filter(b =>
@@ -30,8 +31,18 @@ function buttons(label: string) {
 afterEach(() => render(null, host));
 
 describe('Paketnummer startet als Werkzeug', () => {
-  it('zeigt auf der leeren Arbeitsfläche genau eine Importaktion und keine Anleitung', () => {
-    const { onInfo, onTake } = list();
+  it('zeigt auf der leeren Arbeitsfläche genau eine Hauptaktion und keine Anleitung', () => {
+    const { onInfo, onTake, onTransfer } = list();
+    const tourInput = host.querySelector('#tourdatei') as HTMLInputElement;
+    const tourPicker = vi.spyOn(tourInput, 'click');
+    buttons('Tour übernehmen')[0]?.click();
+    expect(tourPicker).toHaveBeenCalledOnce();
+    expect(onTransfer).not.toHaveBeenCalled();
+    const tourFile = new File(['fiktiv'], 'paketnummer-tour.txt', { type: 'text/plain' });
+    Object.defineProperty(tourInput, 'files', { value: [tourFile], configurable: true });
+    tourInput.dispatchEvent(new Event('change'));
+    expect(onTransfer).toHaveBeenCalledWith('empfangen', tourFile);
+    expect(buttons('Tour teilen')).toHaveLength(0);
     expect(host.querySelector('main')?.textContent).toContain('Noch keine Pakete');
     expect(host.querySelector('main .btn--primary')).toBe(buttons('Bild auswählen')[0]);
     expect(buttons('Bild auswählen')).toHaveLength(1);
@@ -53,11 +64,22 @@ describe('Paketnummer startet als Werkzeug', () => {
   it('zeigt vorhandene Nummern direkt und behält die einzelne Importaktion', () => {
     const tour = addCode(emptyTour('echt'), { id: 'muster', key: 'fiktiv', keyFromCode: false }).tour;
     const onShow = vi.fn();
-    list(makeStore(tour), onShow);
+    const { onTransfer } = list(makeStore(tour), onShow);
+    buttons('Tour teilen')[0]?.click();
+    expect(onTransfer).toHaveBeenCalledWith('senden');
+    expect(buttons('Tour übernehmen')).toHaveLength(0);
     expect(host.textContent).not.toContain('Noch keine Pakete');
     expect(buttons('Bild auswählen')).toHaveLength(1);
     buttons('Nummer 1: Code zeigen')[0]?.click();
     expect(onShow).toHaveBeenCalledWith('muster');
+  });
+
+  it('teilt oder übernimmt keine Tour im Beispielmodus', () => {
+    list(makeStore(emptyTour('beispiel')));
+    expect(buttons('Tour übernehmen')).toHaveLength(0);
+    const demo = addCode(emptyTour('beispiel'), { id: 'muster', key: 'fiktiv', keyFromCode: false }).tour;
+    list(makeStore(demo));
+    expect(buttons('Tour teilen')).toHaveLength(0);
   });
 
   it('hält Anleitung und Beispieltour in der Hilfe erreichbar', () => {

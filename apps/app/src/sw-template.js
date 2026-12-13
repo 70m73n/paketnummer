@@ -79,6 +79,7 @@ self.addEventListener('fetch', (event) => {
   const { request } = event;
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
+  if (url.pathname.startsWith('/api/')) return; // Ablauffristen nie mit einem alten Cache-Eintrag umgehen.
 
   if (request.method === 'POST' && url.pathname === '/teilen') {
     event.respondWith(handleShare(request));

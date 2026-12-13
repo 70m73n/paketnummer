@@ -14,12 +14,30 @@ Kostenlos, Open Source (MIT), ohne Konto. Ein Projekt von [TOM10](#tom10).
 
 Ohne Teilen-Menü geht es über „Bild auswählen“ aus der Galerie.
 
+## Eine Tour weitergeben
+
+Bei offenen Paketen **Tour teilen** wählen. Verschick die Datei über das Handy-Menü oder lade sie herunter und hänge sie an eine Nachricht. Auf dem zweiten Handy die Datei speichern, in einer leeren Paketnummer-Tour **Tour übernehmen** wählen und die Nummern prüfen. Beide Handys behalten ihren eigenen Stand.
+
+Die Datei enthält die Bilder der offenen Versandcodes und deren Nummern, ohne Passwort. Nur an vertraute Personen senden. Die App lädt die Tour nicht hoch. Der selbst gewählte Nachrichtendienst kann die Datei verarbeiten und speichern. „Tour abschließen“ löscht keine verschickten Dateien.
+
+### Geschützter Tourlink (nur Testvorschau)
+
+In der dafür eingerichteten Vorschau kannst du bei **Tour teilen** einen geschützten Link erstellen und ihn zum Beispiel in WhatsApp weitergeben. Die andere Person öffnet den Link und bestätigt in einer leeren Tour die Übernahme. Kein Drive und kein Download. Pro Tourlink passen bis zu 2 MiB vorbereitete Tourdaten. Für größere Daten bleibt die Tourdatei verfügbar.
+
+Die App verschlüsselt die Tour vor dem Upload mit AES-GCM und einem zufälligen Schlüssel pro Link. Der Schlüssel steht nur im Linkfragment (hinter `#`) und geht nicht an die API. Testspeicher: Upstash Redis mit TTL 24 Stunden pro Tour; keine Klartextcodes oder Linkschlüssel auf dem Server. Linkvorschauen lösen keine Übernahme aus. Wer den vollständigen Link bekommt, kann die Tour lesen; also nur vertraut weitergeben. Hosting und Messenger können technisch notwendige Verbindungsdaten verarbeiten. Für den Test ausschließlich fiktive Bilder verwenden.
+
+Betrieb: Nur Vercel-Preview, mit `VITE_TOUR_LINK=1` und serverseitig `PAKETNUMMER_REDIS_URL` / `PAKETNUMMER_REDIS_TOKEN`, auf den Branch begrenzt. Keine Schlüssel in Git oder Frontend-Variablen. Maximal 25 neue Links in 24 Stunden in der Testumgebung. Die Vorschau ist nicht der Produktivbetrieb; dauerhafter Speicher und Freigabe müssen vor einem öffentlichen Pilot geklärt werden.
+
+### Warum der Import in der App startet
+
+Auf Android kann eine installierte Web-App eine Datei im Teilen-Menü entgegennehmen, aber Chrome transportiert sie als POST. Wenn der lokale Service Worker nicht bereit ist, kann Chrome die Datei an den Hosting-Anbieter schicken (siehe [Chromium-Implementierung](https://chromium.googlesource.com/chromium/src/+/main/chrome/browser/android/webapk/webapk_post_share_target_navigator.h)). Deshalb ist die Tourdatei nicht als Android-Teilen-Ziel registriert. Der Import über die Dateiauswahl bleibt im Browser. Keine Klartext-Tourdateien in einem POST-basierten Share Target freigeben, bevor der Fehlerpfad abgesichert ist.
+
 ## Was mit deinen Daten passiert
 
-Auf Versand-QR-Codes stehen Adressen. Deshalb bleibt alles auf deinem Handy:
+Versand-QR-Codes können persönliche Angaben enthalten:
 
-- Bilder und Nummern liegen im Speicher deines Browsers (IndexedDB). Es gibt kein Konto und keinen Server, der sie empfängt.
-- Das Teilen landet beim Service Worker auf dem Gerät ([`apps/app/src/sw-template.js`](apps/app/src/sw-template.js)), nicht im Netz.
+- Bilder und Nummern liegen im Speicher deines Browsers (IndexedDB). Es gibt kein Konto für die App.
+- Beim Android-Teilen eines einzelnen Bildes verarbeitet es normalerweise der aktive [Service Worker](apps/app/src/sw-template.js) auf dem Gerät. Wenn er nicht aktiv ist, kann die Anfrage an den Hosting-Anbieter gehen. Nutze im Zweifel „Bild auswählen“.
 - Doppelte Codes erkennt die App über eine Prüfsumme ([`apps/app/src/lib/codekey.ts`](apps/app/src/lib/codekey.ts)). Der Code-Inhalt wird nicht im Klartext gespeichert.
 - Keine Analyse, keine Werbung, keine Schriften oder Skripte von fremden Servern.
 - Der Hosting-Anbieter (Vercel) speichert beim Laden der Seite technische Zugriffsdaten.
@@ -64,7 +82,7 @@ Zwei Vercel-Projekte aus diesem Repository:
 | Projekt | Stammordner (Root Directory) | Umgebungsvariablen |
 | --- | --- | --- |
 | Landingpage | `apps/landing` | `PUBLIC_APP_URL`, `PUBLIC_REPO_URL`, `PUBLIC_SITE_URL` |
-| App | `apps/app` | keine |
+| App | `apps/app` | Produktiv keine; Tourlink nur in der Testvorschau, siehe oben |
 
 Installations- und Build-Befehle stehen in der jeweiligen `vercel.json`.
 
