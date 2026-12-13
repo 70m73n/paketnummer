@@ -15,6 +15,14 @@ function sample(n: number, kind: Tour['kind'] = 'echt') {
 }
 
 describe('Tourdatei', () => {
+  it('exportiert eine Android-teilen-kompatible Textdatei und liest das frühere JSON weiter', async () => {
+    const exported = await makeTransfer(sample(1), async () => blob);
+    expect(exported.name).toBe('paketnummer-tour.txt');
+    expect(exported.type).toBe('text/plain');
+    const legacy = new File([await exported.text()], 'paketnummer-tour.json', { type: 'application/json' });
+    expect((await readTransfer(legacy)).map((item) => item.number)).toEqual([1]);
+  });
+
   it('übernimmt nur offene Pakete in Originalnummern samt unveränderten Bildern', async () => {
     const tour = discard(markDelivered(sample(4), 'p1'), 'p3');
     const before = structuredClone(tour);

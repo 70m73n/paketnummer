@@ -13,6 +13,7 @@ export function TransferScreen({ mode, store, onBack }: Props) {
   const [error, setError] = useState('');
   const [status, setStatus] = useState('');
   const [busy, setBusy] = useState(false);
+  const [shareUnavailable, setShareUnavailable] = useState(false);
   const pending = useRef(false);
   const picker = useRef<HTMLInputElement>(null);
   const sending = mode === 'senden';
@@ -41,7 +42,10 @@ export function TransferScreen({ mode, store, onBack }: Props) {
     try {
       await navigator.share({ files: [file] });
     } catch (e) {
-      if (!(e instanceof DOMException && e.name === 'AbortError')) setError('Datei teilen hat nicht geklappt. Du kannst sie stattdessen herunterladen.');
+      if (!(e instanceof DOMException && e.name === 'AbortError')) {
+        setShareUnavailable(true);
+        setError('Das Teilen-Menü konnte die Datei nicht öffnen. Lade sie herunter und verschick sie als Anhang.');
+      }
     } finally {
       pending.current = false;
       setBusy(false);
@@ -112,7 +116,7 @@ export function TransferScreen({ mode, store, onBack }: Props) {
             <p>Die Nummern bleiben gleich. Deine Tour bleibt auf deinem Handy. Abhaken wird nicht synchronisiert.</p>
             <p><strong>Die Datei enthält deine Versandcodes.</strong> Teile sie nur mit der Person, die deine Pakete abgibt.</p>
             {busy && !file && <p role="status">Die Tourdatei wird vorbereitet …</p>}
-            {file && (canShare(file) ? (
+            {file && (!shareUnavailable && canShare(file) ? (
               <>
                 <button type="button" class="btn btn--primary btn--wide" disabled={busy} onClick={share}>Datei teilen</button>
                 <button type="button" class="btn btn--ghost btn--wide" disabled={busy} onClick={download}>Datei herunterladen</button>
@@ -127,7 +131,7 @@ export function TransferScreen({ mode, store, onBack }: Props) {
           </section>
         ) : (
           <section class="prose transfer">
-            <input ref={picker} type="file" accept=".json,application/json" hidden onChange={pick} />
+            <input ref={picker} type="file" accept=".txt,text/plain,.json,application/json" hidden onChange={pick} />
             {items.length ? (
               <>
                 <h2>{items.length === 1 ? '1 Paket übernehmen?' : `${items.length} Pakete übernehmen?`}</h2>

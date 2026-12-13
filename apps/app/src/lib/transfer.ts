@@ -4,7 +4,8 @@ export const MAX_TRANSFER_ITEMS = 20;
 const MAX_IMAGE_BYTES = 5 * 1024 * 1024;
 const MAX_TRANSFER_BYTES = 12 * 1024 * 1024;
 export const MAX_FILE_BYTES = 17 * 1024 * 1024;
-export const TRANSFER_NAME = 'paketnummer-tour.json';
+// Android Web Share accepts .txt/text/plain but rejects .json/application/json.
+export const TRANSFER_NAME = 'paketnummer-tour.txt';
 
 const FORMATS = ['image/png', 'image/jpeg', 'image/webp'] as const;
 type ImageType = typeof FORMATS[number];
@@ -41,7 +42,7 @@ export async function makeTransfer(tour: Tour, image: (id: string) => Promise<Bl
     items.push({ number: p.number, type, data: btoa(binary) });
   }
   return new File([JSON.stringify({ format: 'paketnummer-tour', version: 1, items })], TRANSFER_NAME, {
-    type: 'application/json',
+    type: 'text/plain',
   });
 }
 
