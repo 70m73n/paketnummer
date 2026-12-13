@@ -1,5 +1,4 @@
 import { render } from 'preact';
-import '@paketnummer/brand/fonts.css';
 import '@paketnummer/brand/tokens.css';
 import './app.css';
 import { App } from './App';

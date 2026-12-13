@@ -12,7 +12,9 @@
   --kh-linie-leise: #d8d2c6;
   --kh-rahmen: 2px;
   --kh-feld: 1px;
-  --kh-radius: 14px;
+  --kh-radius: 16px;
+  --kh-text: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --kh-display: var(--kh-text);
 }
 
 
@@ -96,9 +98,9 @@ img {
   align-items: center;
   gap: var(--kh-2);
   font-family: var(--kh-display);
-  font-weight: 800;
+  font-weight: 700;
   font-size: 1.375rem;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.01em;
   color: var(--kh-waldgruen);
 }
 
@@ -125,7 +127,7 @@ img {
 
 .topbar__title {
   font-family: var(--kh-display);
-  font-weight: 800;
+  font-weight: 700;
   font-size: 1.375rem;
   color: var(--kh-waldgruen);
 }
@@ -241,17 +243,6 @@ img {
   display: grid;
   gap: var(--kh-2);
 }
-.dock__hint {
-  margin-top: var(--kh-2);
-  font-size: 0.875rem;
-  color: var(--kh-text-leise);
-  text-align: center;
-  text-wrap: balance;
-}
-.dock__hint .icon {
-  vertical-align: -2px;
-}
-
 /* ---------- Hinweise ---------- */
 
 .demobar {
@@ -309,7 +300,7 @@ img {
 }
 .tally__n {
   font-family: var(--kh-display);
-  font-weight: 800;
+  font-weight: 700;
   font-size: 1.75rem;
   line-height: 1;
   font-variant-numeric: tabular-nums;
@@ -426,7 +417,7 @@ img {
   border: 0.14em solid var(--kh-waldgruen);
   border-radius: 3px;
   font-family: var(--kh-display);
-  font-weight: 800;
+  font-weight: 700;
   font-size: clamp(1.75rem, 9vw, 2.75rem);
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -470,7 +461,7 @@ img {
 }
 .finish__title {
   font-family: var(--kh-display);
-  font-weight: 800;
+  font-weight: 700;
   font-size: 1.75rem;
   color: var(--kh-waldgruen);
 }
@@ -484,79 +475,24 @@ img {
 
 .empty {
   display: grid;
-  gap: var(--kh-5);
-}
-
-.label {
-  background: var(--kh-etikett);
-  border: var(--kh-rahmen) solid var(--kh-waldgruen);
+  gap: var(--kh-3);
+  padding: clamp(16px, 5vw, 24px);
+  border: 1px solid var(--kh-linie-leise);
   border-radius: var(--kh-radius);
+  background: var(--kh-etikett);
 }
-.label__head,
-.label__foot {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--kh-3);
-  padding: var(--kh-2) var(--kh-3);
-}
-.label__head {
-  border-bottom: var(--kh-feld) solid var(--kh-waldgruen);
-}
-.label__foot {
-  border-top: var(--kh-feld) solid var(--kh-waldgruen);
-}
-.label__foot .barcode {
-  width: 45%;
-  color: var(--kh-dunkelgruen);
-}
-
-.steps {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.steps li {
-  display: grid;
-  grid-template-columns: 64px 1fr;
-  gap: var(--kh-4);
-  align-items: start;
-  padding: var(--kh-4) var(--kh-3);
-}
-.steps li + li {
-  border-top: 1px solid var(--kh-linie-leise);
-}
-.steps__n {
-  display: grid;
-  place-items: center;
-  width: 64px;
-  height: 64px;
-  background: var(--kh-ocker);
-  font-size: 2.75rem;
-  line-height: 1;
-  padding-top: 4px;
-  border-radius: 10px;
-}
-.steps h2 {
-  font-family: var(--kh-display);
+.empty h2 {
+  font-size: 1.25rem;
   font-weight: 700;
-  font-size: 1.1875rem;
-  line-height: 1.2;
-  color: var(--kh-waldgruen);
-  margin-bottom: var(--kh-1);
 }
-.steps p {
-  color: var(--kh-dunkelgruen);
-}
-
-.install {
-  display: grid;
-  gap: var(--kh-3);
-  justify-items: start;
-}
-.install__how {
+.empty p {
   color: var(--kh-text-leise);
-  font-size: 0.9375rem;
+}
+.empty .btn {
+  margin-top: var(--kh-1);
+}
+.install .btn {
+  justify-self: start;
 }
 
 /* ---------- Neue Nummer ---------- */
@@ -748,7 +684,7 @@ img {
 
 @media (forced-colors: active) {
   .btn--primary, .btn--secondary { border-color: ButtonText; }
-  .tile, .label, .tally { border-color: CanvasText; }
+  .tile, .empty, .tally { border-color: CanvasText; }
   .stamp { background: Canvas; }
 }
 

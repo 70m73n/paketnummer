@@ -7,6 +7,12 @@ const assets = new URL('../../public/', import.meta.url);
 describe('TOM10-Icons der Paketnummer-App', () => {
   it('hält Manifest, Browserzeichen, Launcher- und Apple-Icons zusammen', () => {
     const manifest = JSON.parse(readFileSync(new URL('manifest.webmanifest', assets), 'utf8'));
+    expect([manifest.id, manifest.start_url, manifest.scope]).toEqual(['/', '/', '/']);
+    const index = readFileSync(new URL('../../index.html', import.meta.url), 'utf8');
+    const appleIcon = index.match(/rel="apple-touch-icon" href="([^"]+)"/)?.[1];
+    expect(appleIcon).toMatch(/^\/icons\/apple-touch-icon\.png\?v=etikett-1$/);
+    expect(manifest.icons).toHaveLength(3);
+    for (const icon of manifest.icons) expect(icon.src).toMatch(/\?v=etikett-1$/);
     expect(manifest.theme_color).toBe('#002E22');
     expect(manifest.background_color).toBe('#FCF3E5');
     expect(manifest.share_target.action).toBe('/teilen');
@@ -16,8 +22,8 @@ describe('TOM10-Icons der Paketnummer-App', () => {
     expect(favicon).toBe(readFileSync(new URL('../../../landing/public/favicon.svg', import.meta.url), 'utf8'));
     expect(favicon).toBe(readFileSync(new URL('../../../../packages/brand/logo.svg', import.meta.url), 'utf8'));
 
-    for (const { src, sizes } of [...manifest.icons, { src: '/icons/apple-touch-icon.png', sizes: '180x180' }]) {
-      const png = readFileSync(new URL(src.slice(1), assets));
+    for (const { src, sizes } of [...manifest.icons, { src: appleIcon!, sizes: '180x180' }]) {
+      const png = readFileSync(new URL(src.slice(1).split('?')[0], assets));
       const size = Number(sizes.split('x')[0]);
       expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([size, size]);
       // Der eigene Generator schreibt eine IDAT-Zeile mit Filter 0 je Bildzeile.

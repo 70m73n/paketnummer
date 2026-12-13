@@ -23,9 +23,9 @@ Strategie: zurückhaltend mit einer Markierungsfarbe. Ocker nie als Textfarbe au
 
 ## Schrift
 
-- Bricolage Grotesque 700/800: Titel, Wortmarke, alle Ziffern (`tabular-nums`, Laufweite −0,04em, Zeilenhöhe 0,82).
-- Atkinson Hyperlegible Next 400/700: Text, Bedienung, Feldbezeichner (`.kh-feldname`, 13 px, 700).
-- Selbst gehostet über `@fontsource`, keine fremden Server.
+- App: lesbare Systemschrift wie bei Knipsa, auch in Titeln und Nummernkarten. Keine separaten Schriftdateien in der App.
+- Erklärung, Installation und Beispieltour stehen in „Hilfe und Datenschutz“. Die leere Arbeitsfläche zeigt nur den Status und „Bild auswählen“.
+- Landingpage: Bricolage Grotesque und Atkinson Hyperlegible Next bleiben dort selbst gehostet.
 
 ## Formen
 
