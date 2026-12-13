@@ -74,8 +74,9 @@ export function InfoScreen({ store, onBack, onDemo }: Props) {
         <section class="prose info__privacy" aria-labelledby="h-daten">
           <h2 id="h-daten">Was mit deinen Daten passiert</h2>
           <p>
-            QR-Codes und Nummern bleiben im Speicher dieses Browsers. Es gibt kein Konto, keinen Upload und keine
-            Analyse. Wenn du eine Tour abschließt, werden die Bilder gelöscht.
+            Die App speichert QR-Codes und Nummern in diesem Browser, ohne Konto und ohne Analyse.
+            Wenn du eine Tourdatei teilst, gibst du die offenen Codes an den gewählten Dienst und Empfänger weiter.
+            Beim Abschließen löscht die App nur ihre eigenen Bilder, nicht die verschickte Datei.
           </p>
           <p>
             <a href={`${LANDING}/datenschutz`} rel="noreferrer">

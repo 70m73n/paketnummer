@@ -11,9 +11,10 @@ interface Props {
   onTake: (blobs: Blob[]) => void;
   onShow: (id: string) => void;
   onInfo: () => void;
+  onTransfer: (mode: 'senden' | 'empfangen') => void;
 }
 
-export function ListScreen({ store, busy, notice, onDismissNotice, onTake, onShow, onInfo }: Props) {
+export function ListScreen({ store, busy, notice, onDismissNotice, onTake, onShow, onInfo, onTransfer }: Props) {
   const tour = store.tour!;
   const open = openParcels(tour);
   const done = deliveredParcels(tour);
@@ -85,6 +86,9 @@ export function ListScreen({ store, busy, notice, onDismissNotice, onTake, onSho
             <h2 id="h-empty">Noch keine Pakete</h2>
             <p>Wähl ein Bild mit einem Versandcode aus.</p>
             {selectImage}
+            {!demo && <button type="button" class="linkbtn tour-action" disabled={busy} onClick={() => onTransfer('empfangen')}>
+              Tour übernehmen
+            </button>}
           </section>
         ) : (
           <>
@@ -118,6 +122,9 @@ export function ListScreen({ store, busy, notice, onDismissNotice, onTake, onSho
                     </li>
                   ))}
                 </ul>
+                {!demo && <button type="button" class="btn btn--ghost tour-action" disabled={busy} onClick={() => onTransfer('senden')}>
+                  Tour teilen
+                </button>}
               </section>
             )}
 

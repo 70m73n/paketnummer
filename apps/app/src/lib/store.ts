@@ -3,6 +3,7 @@ import { useCallback, useEffect, useRef, useState } from 'preact/hooks';
 import * as db from './db';
 import { codeKey } from './codekey';
 import { demoCodes } from './demo';
+import { canReceiveTour, makeTransfer, type TransferItem } from './transfer';
 import {
   activeParcels,
   addCode,
@@ -138,6 +139,37 @@ export function useStore() {
     setKind('echt');
   }, [finishTour]);
 
+  const exportTour = async () => {
+    const current = toursRef.current?.echt;
+    if (!current) throw new Error('Die Tour ist nicht verfügbar.');
+    return makeTransfer(current, async (id) => (await db.loadImage(id))?.blob);
+  };
+
+  const importTour = async (items: TransferItem[]) => {
+    if (!canReceiveTour(toursRef.current?.echt)) {
+      throw new Error('Auf diesem Gerät gibt es schon eine Tour. Schließ sie zuerst ab.');
+    }
+    const tour = emptyTour('echt');
+    const images: db.StoredImage[] = [];
+    for (const item of items) {
+      try {
+        const bitmap = await createImageBitmap(item.blob);
+        bitmap.close();
+      } catch {
+        throw new Error(`Das Bild für Paket ${item.number} lässt sich nicht öffnen. Es wurde nichts übernommen.`);
+      }
+      const id = newId();
+      const key = await codeKey(item.blob);
+      images.push({ id, blob: item.blob });
+      tour.parcels.push({ id, ...key, number: item.number, status: 'offen', createdAt: tour.startedAt });
+      tour.nextNumber = Math.max(tour.nextNumber, item.number + 1);
+    }
+    await db.saveTransferredTour(tour, images);
+    setTours((prev) => (prev ? { ...prev, echt: tour } : prev));
+    setError(null);
+    void db.requestPersistence();
+  };
+
   return {
     ready: tours !== null,
     tour: tours?.[kind] ?? null,
@@ -146,6 +178,8 @@ export function useStore() {
     error,
     dismissError: () => setError(null),
     takeImages,
+    exportTour,
+    importTour,
     deliver: act((t, id) => markDelivered(t, id)),
     undo: act((t, id) => undoDelivered(t, id)),
     discard: act((t, id) => discard(t, id)),

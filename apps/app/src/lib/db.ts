@@ -2,6 +2,7 @@
 // Der Service Worker (sw-template.js) schreibt geteilte Bilder in den Speicher "inbox";
 // Name, Version und Speicher müssen dort gleich bleiben.
 import type { Tour } from './tour';
+import { canReceiveTour } from './transfer';
 
 export const DB_NAME = 'paketnummer';
 export const DB_VERSION = 1;
@@ -77,4 +78,33 @@ export async function requestPersistence(): Promise<boolean> {
   } catch {
     return false;
   }
+}
+
+/** Eine Übergabe darf im selben Schreibvorgang weder fremde Pakete ersetzen noch halbfertig bleiben. */
+export async function saveTransferredTour(tour: Tour, images: StoredImage[]) {
+  const db = await openDb();
+  return new Promise<void>((resolve, reject) => {
+    const tx = db.transaction(['tours', 'images'], 'readwrite');
+    const tours = tx.objectStore('tours');
+    const storedImages = tx.objectStore('images');
+    let reason: Error | undefined;
+    tx.oncomplete = () => resolve();
+    tx.onabort = () => reject(reason ?? tx.error ?? new Error('Die Tour wurde nicht gespeichert.'));
+    const current = tours.get('echt');
+    current.onsuccess = () => {
+      const existing = current.result as Tour | undefined;
+      if (!canReceiveTour(existing)) {
+        reason = new Error('Auf diesem Gerät gibt es schon eine Tour. Schließ sie zuerst ab.');
+        tx.abort();
+        return;
+      }
+      try {
+        for (const parcel of existing?.parcels ?? []) storedImages.delete(parcel.id);
+        for (const image of images) storedImages.add(image);
+        tours.put(tour);
+      } catch {
+        tx.abort();
+      }
+    };
+  });
 }

@@ -6,7 +6,7 @@ import { CONTACT, REPO_URL } from '../config';
 
 <Base
   title="Was passiert mit deinen Daten – Paketnummer"
-  description="Paketnummer speichert Versand-QR-Codes nur auf deinem Gerät. Kein Konto, kein Upload, keine Analyse."
+  description="Wie Paketnummer Versandcodes lokal speichert und was beim Weitergeben einer Tourdatei passiert."
 >
   <main id="inhalt" class="wrap doc">
     <div class="doc__top">
@@ -15,7 +15,7 @@ import { CONTACT, REPO_URL } from '../config';
 
     <h1>Was passiert mit deinen Daten?</h1>
     <p class="doc__lead">
-      Kurz: Deine Versand-QR-Codes verlassen dein Handy nicht. Paketnummer hat kein Konto, keinen Upload und keine Analyse.
+      Paketnummer speichert deine Tour im Browser, ohne Konto und ohne Analyse.
     </p>
 
     <div class="doc__body">
@@ -23,17 +23,20 @@ import { CONTACT, REPO_URL } from '../config';
       <ul>
         <li>
           Wenn du einen Code teilst oder ein Bild auswählst, speichert die App das Bild und die vergebene Nummer im Speicher
-          deines Browsers (IndexedDB). Es wird nicht an einen Server geschickt.
+          deines Browsers (IndexedDB). Bei „Bild auswählen“ erfolgt kein Upload.
         </li>
         <li>
-          Beim Teilen nimmt der Service Worker der App das Bild auf deinem Gerät entgegen. Die Anfrage erreicht das Netz
-          nicht.
+          Beim Android-Teilen eines einzelnen Bildes nimmt der aktive Service Worker der App das Bild auf deinem Gerät entgegen.
+          Falls er nicht aktiv ist, kann die Anfrage beim Hosting-Anbieter landen. Nutze im Zweifel „Bild auswählen“.
         </li>
         <li>
           Um doppelt geteilte Codes zu erkennen, liest die App auf deinem Gerät den Inhalt des Codes und speichert davon nur
           eine Prüfsumme, nicht den Inhalt selbst.
         </li>
-        <li>Schließt du eine Tour ab, löscht die App die Bilder der QR-Codes. Du kannst sie auch jederzeit über die Browser-Einstellungen löschen („Websitedaten löschen“).</li>
+        <li>Eine Tourdatei enthält Bilder der offenen Versandcodes und ihre Nummern, ohne Passwort.
+          Die App lädt die Tourdatei nicht hoch. Wenn du sie versendest, gibst du die Datei an den von dir gewählten Dienst
+          und an die Empfänger weiter. Teile sie nur mit vertrauten Personen.</li>
+        <li>Schließt du eine Tour ab, löscht die App ihre Bilder. Verschickte Dateien und Downloads bleiben davon unberührt.</li>
         <li>Die App setzt keine Cookies, nutzt keine Analyse- oder Werbedienste und lädt keine Schriften oder Skripte von fremden Servern.</li>
       </ul>
 
@@ -69,8 +72,7 @@ import { CONTACT, REPO_URL } from '../config';
       </p>
       <p>
         Du hast das Recht auf Auskunft, Berichtigung, Löschung und Einschränkung der Verarbeitung sowie auf Beschwerde bei
-        einer Datenschutz-Aufsichtsbehörde. Da die App keine Daten über dich auf einem Server speichert, liegen alle
-        App-Daten ausschließlich auf deinem Gerät.
+        einer Datenschutz-Aufsichtsbehörde. Lokal gespeicherte Tourdaten kannst du über die Browser-Einstellungen löschen („Websitedaten löschen“).
       </p>
 
       <p class="doc__stand">Stand: Dezember 2026</p>

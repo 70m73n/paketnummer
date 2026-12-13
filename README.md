@@ -14,12 +14,18 @@ Kostenlos, Open Source (MIT), ohne Konto. Ein Projekt von [TOM10](#tom10).
 
 Ohne Teilen-Menü geht es über „Bild auswählen“ aus der Galerie.
 
+## Eine Tour weitergeben
+
+Bei offenen Paketen **Tour teilen** wählen. Verschick die Datei über das Handy-Menü oder lade sie herunter und hänge sie an eine Nachricht. Auf dem zweiten Handy die Datei speichern, in einer leeren Paketnummer-Tour **Tour übernehmen** wählen und die Nummern prüfen. Beide Handys behalten ihren eigenen Stand.
+
+Die Datei enthält die Bilder der offenen Versandcodes und deren Nummern, ohne Passwort. Nur an vertraute Personen senden. Die App lädt die Tour nicht hoch. Der selbst gewählte Nachrichtendienst kann die Datei verarbeiten und speichern. „Tour abschließen“ löscht keine verschickten Dateien.
+
 ## Was mit deinen Daten passiert
 
-Auf Versand-QR-Codes stehen Adressen. Deshalb bleibt alles auf deinem Handy:
+Versand-QR-Codes können persönliche Angaben enthalten:
 
-- Bilder und Nummern liegen im Speicher deines Browsers (IndexedDB). Es gibt kein Konto und keinen Server, der sie empfängt.
-- Das Teilen landet beim Service Worker auf dem Gerät ([`apps/app/src/sw-template.js`](apps/app/src/sw-template.js)), nicht im Netz.
+- Bilder und Nummern liegen im Speicher deines Browsers (IndexedDB). Es gibt kein Konto für die App.
+- Beim Android-Teilen eines einzelnen Bildes verarbeitet es normalerweise der aktive [Service Worker](apps/app/src/sw-template.js) auf dem Gerät. Wenn er nicht aktiv ist, kann die Anfrage an den Hosting-Anbieter gehen. Nutze im Zweifel „Bild auswählen“.
 - Doppelte Codes erkennt die App über eine Prüfsumme ([`apps/app/src/lib/codekey.ts`](apps/app/src/lib/codekey.ts)). Der Code-Inhalt wird nicht im Klartext gespeichert.
 - Keine Analyse, keine Werbung, keine Schriften oder Skripte von fremden Servern.
 - Der Hosting-Anbieter (Vercel) speichert beim Laden der Seite technische Zugriffsdaten.

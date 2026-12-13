@@ -5,12 +5,14 @@ import { ListScreen } from './ui/ListScreen';
 import { NewScreen } from './ui/NewScreen';
 import { ShowScreen } from './ui/ShowScreen';
 import { InfoScreen } from './ui/InfoScreen';
+import { TransferScreen } from './ui/TransferScreen';
 
 export type View =
   | { name: 'liste' }
   | { name: 'neu'; items: Taken[]; index: number }
   | { name: 'zeigen'; id: string }
-  | { name: 'info' };
+  | { name: 'info' }
+  | { name: 'transfer'; mode: 'senden' | 'empfangen' };
 
 const SHARE_MESSAGES: Record<string, string> = {
   leer: 'Beim Teilen kam kein Bild an. Versuch es noch einmal oder wähl das Bild aus der Galerie.',
@@ -97,6 +99,8 @@ export function App() {
       );
     case 'zeigen':
       return <ShowScreen store={store} id={view.id} onBack={goList} />;
+    case 'transfer':
+      return <TransferScreen store={store} mode={view.mode} onBack={goList} />;
     case 'info':
       return <InfoScreen store={store} onBack={goList} onDemo={async () => { await store.startDemo(); goList(); }} />;
     default:
@@ -112,6 +116,7 @@ export function App() {
           onTake={take}
           onShow={(id) => setView({ name: 'zeigen', id })}
           onInfo={() => setView({ name: 'info' })}
+          onTransfer={(mode) => setView({ name: 'transfer', mode })}
         />
       );
   }
