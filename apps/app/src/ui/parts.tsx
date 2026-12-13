@@ -65,22 +65,6 @@ export function Stamp({ small }: { small?: boolean }) {
   );
 }
 
-/** Dekorativer Strichcode aus festen Strichbreiten. */
-const BARS = [3, 1, 2, 1, 1, 3, 2, 1, 4, 1, 1, 2, 3, 1, 2, 2, 1, 3, 1, 1, 2, 4, 1, 2, 1, 3, 2, 1, 1, 2, 3, 1];
-export function Barcode({ height = 24 }: { height?: number }) {
-  let x = 0;
-  const rects: JSX.Element[] = [];
-  BARS.forEach((w, i) => {
-    if (i % 2 === 0) rects.push(<rect key={i} x={x} y="0" width={w} height={height} />);
-    x += w;
-  });
-  return (
-    <svg class="barcode" viewBox={`0 0 ${x} ${height}`} preserveAspectRatio="none" height={height} aria-hidden="true">
-      <g fill="currentColor">{rects}</g>
-    </svg>
-  );
-}
-
 /** Ein Etikettenfeld mit Bezeichner oben links. */
 export function Field({
   name,

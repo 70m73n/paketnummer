@@ -1,5 +1,6 @@
 import type { Store } from '../lib/store';
 import { Icon } from './parts';
+import { isAndroid, useInstall } from './install';
 
 const LANDING = import.meta.env.VITE_LANDING_URL ?? 'https://paketnummer.vercel.app';
 const REPO = import.meta.env.VITE_REPO_URL ?? 'https://github.com/70m73n/paketnummer';
@@ -11,6 +12,7 @@ interface Props {
 }
 
 export function InfoScreen({ store, onBack, onDemo }: Props) {
+  const install = useInstall();
   const real = store.realTour;
   const hasReal = !!real && real.parcels.some((p) => p.status !== 'verworfen');
   return (
@@ -27,9 +29,8 @@ export function InfoScreen({ store, onBack, onDemo }: Props) {
         <section class="prose">
           <h2>Beim Packen</h2>
           <p>
-            Öffne den QR-Code in der Vinted-, DHL-, Hermes- oder Kleinanzeigen-App oder mach einen Screenshot davon. Tippe
-            auf Teilen und wähle Paketnummer. Die Nummer erscheint sofort. Schreib sie auf den Karton, den du gerade in der
-            Hand hast.
+            Mach einen Screenshot vom Versandcode und öffne ihn über „Bild auswählen“. Schreib die Nummer, die
+            Paketnummer anzeigt, auf den passenden Karton.
           </p>
           <p>Mehrere Bilder auf einmal gehen auch. Dann zeigt die App jede Nummer einzeln mit ihrem Code.</p>
 
@@ -46,6 +47,29 @@ export function InfoScreen({ store, onBack, onDemo }: Props) {
             Karton. Der Haken ist deine Notiz und keine Bestätigung von DHL, Hermes oder anderen.
           </p>
         </section>
+
+        {!install.installed && (
+          <section class="prose install" aria-labelledby="h-install">
+            <h2 id="h-install">App installieren</h2>
+            {install.canPrompt ? (
+              <button type="button" class="btn btn--secondary" onClick={() => install.prompt()}>
+                App installieren
+              </button>
+            ) : (
+              <p>{isAndroid()
+                ? 'In Chrome das Menü mit den drei Punkten öffnen und „App installieren“ oder „Zum Startbildschirm hinzufügen“ wählen.'
+                : 'Du kannst Paketnummer auch ohne Installation im Browser nutzen.'}</p>
+            )}
+          </section>
+        )}
+
+        {isAndroid() && install.installed && (
+          <section class="prose">
+            <h2>Bild direkt teilen</h2>
+            <p>Wenn Paketnummer im Android-Teilen-Menü erscheint, kannst du darüber ein Bild öffnen.
+              Sonst nimm „Bild auswählen“.</p>
+          </section>
+        )}
 
         <section class="prose info__privacy" aria-labelledby="h-daten">
           <h2 id="h-daten">Was mit deinen Daten passiert</h2>

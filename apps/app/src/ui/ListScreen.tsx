@@ -1,8 +1,7 @@
 import { useRef, useState } from 'preact/hooks';
 import type { Store } from '../lib/store';
 import { deliveredParcels, openParcels } from '../lib/tour';
-import { Barcode, Icon, Mark, Stamp } from './parts';
-import { isAndroid, useInstall } from './install';
+import { Icon, Mark, Stamp } from './parts';
 
 interface Props {
   store: Store;
@@ -32,14 +31,21 @@ export function ListScreen({ store, busy, notice, onDismissNotice, onTake, onSho
     onTake(files);
   };
 
+  const selectImage = (
+    <button type="button" class="btn btn--primary btn--wide" disabled={busy} onClick={() => fileRef.current?.click()}>
+      <Icon name="bild" />
+      {busy ? 'Wird übernommen …' : 'Bild auswählen'}
+    </button>
+  );
+
   return (
     <div class="screen list">
       <header class="topbar">
-        <div class="wordmark">
+        <h1 class="wordmark">
           <Mark size={26} />
           <span>Paketnummer</span>
-        </div>
-        <button class="iconbtn" type="button" onClick={onInfo} aria-label="So geht’s und Datenschutz">
+        </h1>
+        <button class="iconbtn" type="button" onClick={onInfo} aria-label="Hilfe und Datenschutz">
           <Icon name="info" />
         </button>
       </header>
@@ -64,9 +70,22 @@ export function ListScreen({ store, busy, notice, onDismissNotice, onTake, onSho
         </div>
       )}
 
+      <input
+        ref={fileRef}
+        type="file"
+        accept="image/*"
+        multiple
+        hidden
+        id="bild"
+        onChange={pick}
+      />
       <main class="list__main">
         {empty ? (
-          <Empty onDemo={() => store.startDemo()} />
+          <section class="empty" aria-labelledby="h-empty">
+            <h2 id="h-empty">Noch keine Pakete</h2>
+            <p>Wähl ein Bild mit einem Versandcode aus.</p>
+            {selectImage}
+          </section>
         ) : (
           <>
             <div class="tally" aria-live="polite">
@@ -81,7 +100,7 @@ export function ListScreen({ store, busy, notice, onDismissNotice, onTake, onSho
             {open.length > 0 && (
               <section aria-labelledby="h-offen">
                 <h2 id="h-offen" class="section-title">
-                  Im Paketshop antippen
+                  Offene Pakete
                 </h2>
                 <ul class="grid" role="list">
                   {open.map((p) => (
@@ -175,89 +194,7 @@ export function ListScreen({ store, busy, notice, onDismissNotice, onTake, onSho
         )}
       </main>
 
-      <footer class="dock">
-        <input
-          ref={fileRef}
-          type="file"
-          accept="image/*"
-          multiple
-          class="visually-hidden"
-          id="bild"
-          onChange={pick}
-          tabIndex={-1}
-        />
-        <button type="button" class="btn btn--primary btn--wide" disabled={busy} onClick={() => fileRef.current?.click()}>
-          <Icon name="bild" />
-          {busy ? 'Wird übernommen …' : 'Bild auswählen'}
-        </button>
-        <p class="dock__hint">
-          Schneller: beim QR-Code auf <Icon name="teilen" size={15} /> Teilen tippen und Paketnummer wählen.
-        </p>
-      </footer>
-    </div>
-  );
-}
-
-function Empty({ onDemo }: { onDemo: () => void }) {
-  const install = useInstall();
-  return (
-    <div class="empty">
-      <div class="label">
-        <div class="label__head">
-          <span class="kh-feldname">Inhalt</span>
-          <span class="kh-feldname">3 Handgriffe</span>
-        </div>
-        <ol class="steps">
-          <li>
-            <span class="kh-ziffer steps__n">1</span>
-            <div>
-              <h2>Beim Packen teilen</h2>
-              <p>Beim QR-Code in Vinted, DHL & Co. auf Teilen tippen und Paketnummer wählen.</p>
-            </div>
-          </li>
-          <li>
-            <span class="kh-ziffer steps__n">2</span>
-            <div>
-              <h2>Nummer auf den Karton</h2>
-              <p>Die Nummer erscheint sofort. Schreib sie auf den Karton in deiner Hand.</p>
-            </div>
-          </li>
-          <li>
-            <span class="kh-ziffer steps__n">3</span>
-            <div>
-              <h2>Im Paketshop antippen</h2>
-              <p>Nummer antippen, Code zeigen, nach der Übergabe abhaken.</p>
-            </div>
-          </li>
-        </ol>
-        <div class="label__foot">
-          <Barcode height={22} />
-          <span class="kh-feldname">Bleibt auf deinem Handy</span>
-        </div>
-      </div>
-
-      {!install.installed && (
-        <div class="install">
-          <p>
-            <strong>Erst installieren.</strong> Dann steht Paketnummer im Teilen-Menü.
-          </p>
-          {install.canPrompt ? (
-            <button type="button" class="btn btn--secondary" onClick={() => install.prompt()}>
-              App installieren
-            </button>
-          ) : (
-            <p class="install__how">
-              {isAndroid()
-                ? 'In Chrome oben rechts das Menü mit den drei Punkten öffnen, dann „App installieren“ oder „Zum Startbildschirm hinzufügen“.'
-                : 'Das Teilen-Menü funktioniert in Chrome auf Android. Hier geht es über „Bild auswählen“.'}
-            </p>
-          )}
-        </div>
-      )}
-
-      <button type="button" class="btn btn--ghost" onClick={onDemo}>
-        Beispieltour mit fünf Paketen ausprobieren
-      </button>
+      {!empty && <footer class="dock">{selectImage}</footer>}
     </div>
   );
 }
