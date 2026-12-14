@@ -104,7 +104,7 @@ export function InfoScreen({ store, onBack, onDemo }: Props) {
         </section>
 
         <footer class="byline">
-          <span>Ein Projekt von <strong>TOM10</strong> · kostenlos und Open Source</span>
+          <span>von <strong>einsweniger.</strong> · kostenlos und Open Source</span>
         </footer>
       </main>
     </div>
